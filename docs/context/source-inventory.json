@@ -1,0 +1,868 @@
+{
+  "snapshot_date": "2026-11-13",
+  "scope": "Working tree chính của demo/ và ai-service/; không gồm checkout .claude, dependency/cache/build, .env thật hoặc JSON service-account.",
+  "source_files": 171,
+  "total_lines": 10643,
+  "counts": {
+    "java": 122,
+    "python": 31
+  },
+  "note": "Fingerprint trước khi thêm tài liệu và skill. Không chứng minh trạng thái DB/deployment. So hash với source hiện tại khi cần khôi phục context.",
+  "files": [
+    {
+      "path": "ai-service/.env.example",
+      "lines": 49,
+      "sha256": "1f120a25ac664c2578c2fee95e114055f9e89eb36cb1e3c99f2618432030217b"
+    },
+    {
+      "path": "ai-service/app/__init__.py",
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ai-service/app/api/__init__.py",
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ai-service/app/api/main.py",
+      "lines": 99,
+      "sha256": "cda7f47f40f81e471fc7e4c7289a57d475c6d6254299fefcb52daffdc6a613f3"
+    },
+    {
+      "path": "ai-service/app/booking/__init__.py",
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ai-service/app/booking/planner.py",
+      "lines": 165,
+      "sha256": "b24ef73e842754555355c1bd8d9f11ce792549eac1c783ed64a90997bdedc5b5"
+    },
+    {
+      "path": "ai-service/app/clients/__init__.py",
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ai-service/app/clients/booking_api.py",
+      "lines": 101,
+      "sha256": "24af3275b698ba0997027f17d9a9b54601d289f41a77990590ca0bb7caaae12d"
+    },
+    {
+      "path": "ai-service/app/config.py",
+      "lines": 98,
+      "sha256": "df73910a0e9d82b9fb463efceeb16599046395bb4ea5d0fa36afc32108b3bec4"
+    },
+    {
+      "path": "ai-service/app/embeddings.py",
+      "lines": 83,
+      "sha256": "0698e2c30215f2f0f9722967ce3cf28fa8cc00e9c022fe8a154ce32c78425fa4"
+    },
+    {
+      "path": "ai-service/app/graph/__init__.py",
+      "lines": 4,
+      "sha256": "94eeff5769a8240ad780e140994b8e4af5f5fbfe8c0ef5ce93562d22ef2132c4"
+    },
+    {
+      "path": "ai-service/app/graph/build.py",
+      "lines": 54,
+      "sha256": "f45f79ce66956f12245e379c7d2d4f9acc28b7f1370b8bbb115d21aaed11d9f5"
+    },
+    {
+      "path": "ai-service/app/graph/nodes.py",
+      "lines": 305,
+      "sha256": "42bb794ae81a6806c66f69de36a556d51cee48af26bea00781dd11306d786332"
+    },
+    {
+      "path": "ai-service/app/graph/prompts.py",
+      "lines": 111,
+      "sha256": "6b9b480e58e01119b6272fad63a7d61a87ef2998583690df75fee73b12a415f8"
+    },
+    {
+      "path": "ai-service/app/graph/state.py",
+      "lines": 21,
+      "sha256": "38c005bcec634cc54b6480d159992e191a809d151d00955688cdb7bb34db6674"
+    },
+    {
+      "path": "ai-service/app/ingest/__init__.py",
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ai-service/app/ingest/run_ingest.py",
+      "lines": 50,
+      "sha256": "7c5b70a642d62328e1c8eff7eccb80fe2ce14e38529dcc2de4758a54b9a103df"
+    },
+    {
+      "path": "ai-service/app/ingest/sources.py",
+      "lines": 164,
+      "sha256": "04cac0968b650b3a7e8e76709643ff2ceda28ecf9c155b577441c37a6f055421"
+    },
+    {
+      "path": "ai-service/app/llm/__init__.py",
+      "lines": 13,
+      "sha256": "7f702b2d1a35433e01922634bf8345bfccc41e63fcd0dbd13176b7acc304fedb"
+    },
+    {
+      "path": "ai-service/app/llm/base.py",
+      "lines": 74,
+      "sha256": "f3fa5a350ea595c3544727c70b9a9407658c1de692c5f362eb9a412ee2b92137"
+    },
+    {
+      "path": "ai-service/app/llm/factory.py",
+      "lines": 114,
+      "sha256": "9a45db25accb9b382f555051df0e46e80e575b448853718095589eb207a11f8a"
+    },
+    {
+      "path": "ai-service/app/llm/fake.py",
+      "lines": 67,
+      "sha256": "617d463286d37eda2eb6719ecf9cfad7d7534f6caa7f628883ff6880b8e5e2b8"
+    },
+    {
+      "path": "ai-service/app/llm/openai_compat.py",
+      "lines": 85,
+      "sha256": "78b26ac5004b7673156d3d81790701724ba5e22788f25f2a44f0bc1efe73023e"
+    },
+    {
+      "path": "ai-service/app/retrieval.py",
+      "lines": 34,
+      "sha256": "9e9715237cd1247712bec0eebf44658da0034242fd56e53efa8ea2483064033d"
+    },
+    {
+      "path": "ai-service/app/textnorm.py",
+      "lines": 25,
+      "sha256": "c9e07a7357d18496579dda9e3785d8be9122a9e162aef325e0cd8b1c7ebd9d2c"
+    },
+    {
+      "path": "ai-service/app/vectorstore.py",
+      "lines": 79,
+      "sha256": "1fdd3c4bb7ab2d5347010826a843cdb86e4bca895242c6515d05a1360ae1338c"
+    },
+    {
+      "path": "ai-service/data/faq.yaml",
+      "lines": 288,
+      "sha256": "167d806b88d5adb7c4a289ee519aafe853f61323169d470633a4420c4013b041"
+    },
+    {
+      "path": "ai-service/docker-compose.yml",
+      "lines": 17,
+      "sha256": "2e081437339027a1e6e554d3267670a78308778e37db3a928612f0a6c51a2b60"
+    },
+    {
+      "path": "ai-service/eval/questions.yaml",
+      "lines": 107,
+      "sha256": "d2d35c0aff51514c9eef8ccb53f7192ac53b5820ef3f5c0e74bcbf88e3fd9f5e"
+    },
+    {
+      "path": "ai-service/eval/REPORT.md",
+      "lines": 147,
+      "sha256": "ed8e3a61d6b7bc0b6ec1e5f8407c208419f5324d58be2bfeaa66334bb3db4e35"
+    },
+    {
+      "path": "ai-service/eval/run_eval.py",
+      "lines": 140,
+      "sha256": "1f1f08160dc855076d590aa878d79b29b0e37e7cb6ff7f075b62c8fc29e18a71"
+    },
+    {
+      "path": "ai-service/README.md",
+      "lines": 127,
+      "sha256": "83df1b804950718377b8725eb298016006ee1e043e80b796b417870249873206"
+    },
+    {
+      "path": "ai-service/requirements.txt",
+      "lines": 12,
+      "sha256": "d9956ef3306b86c5214c91866c847e761164fed99d9bd81107ba6b0964661a1c"
+    },
+    {
+      "path": "ai-service/scripts/check_llm.py",
+      "lines": 80,
+      "sha256": "56be86b4c8bc62535f74a46f51cb04e2ac543bbcea69bc8ae36e9d18996e080f"
+    },
+    {
+      "path": "ai-service/scripts/smoke_chat.py",
+      "lines": 81,
+      "sha256": "da5818d5262570bd86c6f9052e4fe5a585db074c3ea57bd581c06b005b8536da"
+    },
+    {
+      "path": "ai-service/tests/__init__.py",
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ai-service/tests/test_graph.py",
+      "lines": 253,
+      "sha256": "4bd1e38d4af7484e71575de3ba00ac1d7bd683d19c24c5eb2b41317df81d4fe4"
+    },
+    {
+      "path": "ai-service/tests/test_planner.py",
+      "lines": 150,
+      "sha256": "25cd7861bb6bac467d38bce08cd6b954a8d8c3188f7defe80816b1eeec1183b6"
+    },
+    {
+      "path": "demo/pom.xml",
+      "lines": 206,
+      "sha256": "151804673cd9c54ca7bca04f55dccd22fbcad71af063d2d66489da052e9a1c38"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/common/ApiResponse.java",
+      "lines": 97,
+      "sha256": "8eef138dc71831e3a5d6a42d8e7e1a8bcdfe42c8a2c1fc35501968674a3d270c"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/common/Constants.java",
+      "lines": 49,
+      "sha256": "9756a918ae3c928ce9ac2055bd2ce70e805b6b1233b7e69c2ed1bc65e49eebca"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/common/PaymentStatus.java",
+      "lines": 20,
+      "sha256": "c2d2476fbd8ea2067482b01974e25db01cfcb835800c97f263dc176ca8fd7f45"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/config/datasource/DataSourceConfig.java",
+      "lines": 51,
+      "sha256": "4a0845a73ee212f9ed0a5c0dc9c59fc26e36098ab4d68f47519e7640c7f78467"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/config/FeignConfig.java",
+      "lines": 15,
+      "sha256": "bf8a7d38cea97ccfaede2656899b2aa7bdcbf0fa3b2b77eb084314ec9302aa62"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/config/FirebaseConfig.java",
+      "lines": 42,
+      "sha256": "0a0b8292bd59824026eda6c8584184c4a57c5da89c8cb1c59eaebfaf7bcb4c41"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/config/MomoProperties.java",
+      "lines": 52,
+      "sha256": "ad08f834f297e89921e51344aaab99b237a1a4b4279e257ccef6ee0e1284db4a"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/config/WebMvcConfig.java",
+      "lines": 30,
+      "sha256": "d9817490e73dbb87a160696313c9402ff6759784de61eef8f6f85aae3c1fe3b4"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/controller/AuthController.java",
+      "lines": 31,
+      "sha256": "f4a7302dc3d8b50a3abac5a6d9f8a92bf9265b5500583378c33ff75bf75c8fa8"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/controller/BookingController.java",
+      "lines": 124,
+      "sha256": "a23da449b78cfe21575f75a32ee8e7f5171737889a612f8837c573df6a18b52b"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/controller/ChuSanController.java",
+      "lines": 59,
+      "sha256": "2b412dac512108321f6f1dded6bb69483cae5500b2eacaf05dfc47bf2d523374"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/controller/ChuSanFcmController.java",
+      "lines": 43,
+      "sha256": "f04a8f3e0a9a29571b1ee00007af1cdd3bea98055aed8ef09cf2fd3ac08484df"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/controller/FieldController.java",
+      "lines": 32,
+      "sha256": "933f02d8323237bc11b82963ab55a7d09a499efbce0ed925c9607010b1633453"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/controller/NotificationController.java",
+      "lines": 40,
+      "sha256": "d1834284ec7f419f757cd2c219968274fa123e2b8b0681d96653696423b755e4"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/controller/PaymentController.java",
+      "lines": 122,
+      "sha256": "060555f4e180f62f8378a3dd085c7b165b37f2243b8551f06b754f7f4a852feb"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/controller/ProfileController.java",
+      "lines": 48,
+      "sha256": "d29a6d01eddc9062a5c20a91f537fc395d766cdfbd07a041a44a81e673d2505d"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/controller/ReviewController.java",
+      "lines": 82,
+      "sha256": "60be61aaedacc9be237fba4a8c847a3018fa14083d07d26ef22bb05e6870d136"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/controller/SanController.java",
+      "lines": 83,
+      "sha256": "a5eb799afdf7e8d35773d5b3a9e6826a2c615771ebccc620f7cbbb7419c010fc"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/controller/UserAccountController.java",
+      "lines": 57,
+      "sha256": "8da3411cf4ec110963cffdfa7f34566ef302b9fc1d738dc00130f78e20ad68cc"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/controller/UserController.java",
+      "lines": 49,
+      "sha256": "0a3cf8e7104e8d2c10105e3322bb216b4f442fc87b671205f781332393c74d5e"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/DemoApplication.java",
+      "lines": 15,
+      "sha256": "ffa54105b5c66b85cb33a2ecb82ff17779b729b3d8a8aa75bbc29b54b06c1746"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/request/BookingDetailRequest.java",
+      "lines": 33,
+      "sha256": "4b0ab6d35f92721fef01a4d0918a3cf11269efad258effbbae5080484ff40ab0"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/request/BookingQuoteRequest.java",
+      "lines": 30,
+      "sha256": "77ddf6fa2e72a250340886094812a64268ad1d01450a027ec424e43b08c5df75"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/request/BookingRequest.java",
+      "lines": 61,
+      "sha256": "34a56ecfa75ccdbdeb341bd3ca757c64e375ac474ecc392c328c9d14dd9f8833"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/request/ChuSanFcmTokenRequest.java",
+      "lines": 20,
+      "sha256": "7ab3fbb257e85fc88393dbb6b257b0c90896da9d10ef9285dceff2c793c7843f"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/request/ChuSanLoginRequest.java",
+      "lines": 17,
+      "sha256": "2108baff4f31ad98739378c7013179d20fbe93c6a6bc9b4a31cba930505296c7"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/request/ChuSanRegisterRequest.java",
+      "lines": 20,
+      "sha256": "85f89c1c3920b19796896826ba39e974280e3157266403d3519133c7117fe2e1"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/request/FcmTokenRequest.java",
+      "lines": 18,
+      "sha256": "b257ea1c290d247aaa88e945d32fd2b3c2ab9f2402a44fc2511595e6cb99ae06"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/request/LoginRequest.java",
+      "lines": 17,
+      "sha256": "e33f341085360279e8c3ace0c1b8eb6c64aaeccc073e691a60a73c6b31d173de"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/request/MomoCreateApiRequest.java",
+      "lines": 35,
+      "sha256": "553333d3eb0f1c78b3650fee9c8a10e51a077eeac91fcca90d4ee82deda64323"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/request/MomoIpnRequest.java",
+      "lines": 33,
+      "sha256": "987476250762e49cfdc85518098223c99f0365158f9c64dff96d6aebdd9fb73a"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/request/MomoQueryApiRequest.java",
+      "lines": 24,
+      "sha256": "dcba198ae5ed8ba1afc3788ba10e3d8c64450c528bdba2bb683028f91c36ed65"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/request/PriceUpdateRequest.java",
+      "lines": 20,
+      "sha256": "7f6b8b13f82205290819a4c756cbf2822c9f7884d480145f41e258be208fd0c4"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/request/ReviewRequest.java",
+      "lines": 44,
+      "sha256": "1005e59bad8c0ac5218d69e28b55091ee251bda4b067a87b1f9d9c58d0d11a09"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/request/UserRegisterRequest.java",
+      "lines": 22,
+      "sha256": "6237ac27c9f0ccf1e7fa46e410e6c30ac01f108b1d57cd32d2d05bd60fd0e9ca"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/response/AuthResponse.java",
+      "lines": 24,
+      "sha256": "67f82173e98476bebfbfc86222025179d33d21f63dc40bcca944ab6cd110a6f7"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/response/BookingDetailResponse.java",
+      "lines": 42,
+      "sha256": "d42856696e8a833d151d29ba4f1dd8c655a663d8222cd9e25751b14fd83ca878"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/response/BookingQuoteResponse.java",
+      "lines": 60,
+      "sha256": "4ccbd2d18042ec0dc6ab3fc9b379bc3897beed6fb6dc8768e20fd56a399d306d"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/response/BookingWithUserResponse.java",
+      "lines": 23,
+      "sha256": "f2f844d9663f5663d25005d4c20ce5f547226dc5c2c44f4c046cdaf3fe65ac8c"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/response/ChuSanLoginResponse.java",
+      "lines": 24,
+      "sha256": "25115ca48b147cf33d0031255f9134b09d32ab2d5e4ef723bcc92fd3f81e5d46"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/response/ChuSanTokenResponse.java",
+      "lines": 27,
+      "sha256": "91fa6059fb48bcced5a410bffeec8e504a7765eca0dcdf67171b09c1d0066a4c"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/response/MomoCreateApiResponse.java",
+      "lines": 39,
+      "sha256": "71b35091cfa793180ac26dd7f6f76ddb62ee66cd8d0b28338ec639e3730ec31a"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/response/MomoQueryApiResponse.java",
+      "lines": 46,
+      "sha256": "161a55f78ac8e5f6e2e822fe27b830347c23f240197f7cbeee2ca1f5f939d8a7"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/response/MonthlyRevenueResponse.java",
+      "lines": 21,
+      "sha256": "c894142fe9cadee9c398eda75eaf43c66ad50ff002d354f22c21c06d3dc85d8f"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/response/PaymentCreateResponse.java",
+      "lines": 41,
+      "sha256": "cb9dc4675886d7cffbb79d9b8fa3515844ffbfbb0036b07b80e97334ab6d3a93"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/response/PaymentStatusResponse.java",
+      "lines": 46,
+      "sha256": "1da5daa9119556836f71deb26e1e7d0819dca3ac4b36918834453b6558b61fdb"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/response/ResponseMessage.java",
+      "lines": 22,
+      "sha256": "5d70570d0450c16aa7e2de27cbf07459b18c544c2d6c6323f143a1261b51fa21"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/response/ReviewResponse.java",
+      "lines": 27,
+      "sha256": "75ab67eeaa425e9881398aaef02248780b636726e241fe23cf5677d65cc0b3cf"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/dto/response/TokenResponse.java",
+      "lines": 27,
+      "sha256": "8686610c5d4eb2c892cacbf30f9190f5751956e5d7ce975f32f223a2acc731e2"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/entity/Booking.java",
+      "lines": 92,
+      "sha256": "d8eec3899093a61013cf8e16d960a78536150ae976ea95dfd37105c6a98b9377"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/entity/BookingDetail.java",
+      "lines": 72,
+      "sha256": "6f2644d93e026cbe15e2200041faf472d53f8f4b45839cc0bdf7852289a91e5e"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/entity/BookingIdempotency.java",
+      "lines": 51,
+      "sha256": "d551e7c0cec519fff26972c542a5d62f8b889998ece2efef8d321f5ce44c9ede"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/entity/ChuSan.java",
+      "lines": 69,
+      "sha256": "ad340aae6083277a6b7daa3a511a943cf24a7ec2c2e8886a9eac074a318e7b7b"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/entity/ChuSanFcmToken.java",
+      "lines": 43,
+      "sha256": "847df32b12ee699012c4c91fcde7ca71730d033b831e98e2d854f5b086498127"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/entity/FieldPrice.java",
+      "lines": 50,
+      "sha256": "6ef4baa02bd01f29e429ab3f0cf9431fddcb3b2188c1a806c1ba4bfb952e075d"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/entity/Notification.java",
+      "lines": 101,
+      "sha256": "b9ecac032fa4c5956ceb13933220df14dd35129c5c7a9d8d54a3a7b72aeb508a"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/entity/PaymentTransaction.java",
+      "lines": 95,
+      "sha256": "55aa637e025e1a766a13b332437afa0461812076629091b88a0fa3b0d7258ca2"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/entity/Review.java",
+      "lines": 121,
+      "sha256": "a4566b142c716356a10f9cd472d62e0dc1c00e5ab5844cce408a0d4e9d0ee2f8"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/entity/San.java",
+      "lines": 191,
+      "sha256": "cb7145ff6955f5cd63312453dff0f8b5c9a34ba0e5a84a723559a2c9ffde372a"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/entity/User.java",
+      "lines": 117,
+      "sha256": "5be58faf21d6ade99b76361d90fcdc3dba0b0f384853c4970f76f39ba32d2c59"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/event/BookingCreatedEvent.java",
+      "lines": 23,
+      "sha256": "844c362e5afaa4f621911504ba82e328989368b89a7027b9199086069801acef"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/event/listener/BookingNotificationListener.java",
+      "lines": 62,
+      "sha256": "dc1aa09870f7f1043329f23bab9efd5c376d5bd294089c92840c80ba00ccf6ae"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/event/listener/PaymentNotificationListener.java",
+      "lines": 83,
+      "sha256": "627e037a291bdf6960dc785f06c8db130ce0720a610bd39b3e2758fe30a788f1"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/event/PaymentSucceededEvent.java",
+      "lines": 36,
+      "sha256": "757bff173d0c4f91d5fe431207fc43b901f99aced494d0d4c8776faf03e0e350"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/exception/BusinessException.java",
+      "lines": 29,
+      "sha256": "8489fd01bf6f9f8b8e7c47991e2101d01c9cba8964117a00cb31262d2c2a30a7"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/exception/ErrorCode.java",
+      "lines": 63,
+      "sha256": "d57710b5e85fbe052babc87a0155ffc8c1dca78f78be4adce873a7a947bce65a"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/exception/GlobalExceptionHandler.java",
+      "lines": 135,
+      "sha256": "2940098784dfdb19c198805718d63415919ddac1306727351baf6e53b4752682"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/exception/ResourceNotFoundException.java",
+      "lines": 19,
+      "sha256": "bfb71455e298adcccaaaa9661db29b7056bd39d5dcfe354ecc5a7e9f2027dd27"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/repository/BookingDetailRepository.java",
+      "lines": 53,
+      "sha256": "aa65594961777b4f9848edc94de69a20a47efb3a8e56e5381e3924fb0f954b95"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/repository/BookingIdempotencyRepository.java",
+      "lines": 13,
+      "sha256": "52fd2c54e4e2d3b45a08235a5b3e86a739a5eb710ee990ceda445c466e59d05c"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/repository/BookingRepository.java",
+      "lines": 21,
+      "sha256": "3a962cf9717c28f3221edc5cd05b5bffb7a1c62ca3a5b83ba55d291d97c3eb76"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/repository/ChuSanFcmTokenRepository.java",
+      "lines": 15,
+      "sha256": "283f5c2bfeb45d715cc7b36221c931a5756ba3a824cf91db58f0c10a457237ff"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/repository/ChuSanRepository.java",
+      "lines": 29,
+      "sha256": "94342127d0c592c30392f3a2579f836652f3338d435ee1ac020758f9627bb769"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/repository/FieldRepository.java",
+      "lines": 30,
+      "sha256": "0fe7a3ea6b7e5684f6569a52228be63f231a53619c3a80eb0c167aa0873c2c74"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/repository/NotificationRepository.java",
+      "lines": 14,
+      "sha256": "46fd9098cd2020acf3b87d458ee5d0d9022d55e65c9d425f6615c8ffb2a04c39"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/repository/PaymentTransactionRepository.java",
+      "lines": 15,
+      "sha256": "376b9cdf8796a89e14b44854bd85134ee4e1782f63ad4e49b174cf63888e45fe"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/repository/ReviewRepository.java",
+      "lines": 57,
+      "sha256": "3622a625a9d1a4131f5589e2f8b9fc4a1945f4b9c2539338fc17134c721033a2"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/repository/SanRepository.java",
+      "lines": 82,
+      "sha256": "c35b4ae213ac79b355974d04b6825bc1d4c2a095261a0a2abf58f13385c6b372"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/repository/UserRepository.java",
+      "lines": 22,
+      "sha256": "eac72e6e67a185c5c8a5bb3abe5db27f0bbaa62c03198c63889995b9b2b5a3dc"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/security/ChuSanJwtUtil.java",
+      "lines": 79,
+      "sha256": "7e68ad4a7e88e71f9489882d4d29acb3f9f6f315d5935a2ee79bd985155de1ff"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/security/JwtAuthenticationFilter.java",
+      "lines": 100,
+      "sha256": "75c98ba5601d74629eec62dc8ce8552ce8a0e8f953fd6aefb7f053068753ae12"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/security/JwtTokenProvider.java",
+      "lines": 65,
+      "sha256": "d4e1ce5a2880741218581792c0418719814540efaa42e1fef39a5dba8bb23ab2"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/security/PasswordMigrationRunner.java",
+      "lines": 98,
+      "sha256": "da4f89bd00ec0efb7e4fb2c315eaf9f633998ff9810879e1a252ae2ef8386b9a"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/security/SecurityConfig.java",
+      "lines": 111,
+      "sha256": "4555b3bdb9aef4d1e48a4b107f30702e98f0f31dfde2ae595d37d6874e84a5bb"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/security/UserDetailsServiceImpl.java",
+      "lines": 31,
+      "sha256": "3f1c836ee8826d2b490056b2ce036818c305ee948a067fe135ce1f6fd9d2d4a2"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/AuthServiceImpl.java",
+      "lines": 57,
+      "sha256": "18aa7c6bd92078b9e525ca046c2bab1b1c6e8922f159f3dc4abf72271f8ae000"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/BookingDetailServiceImpl.java",
+      "lines": 56,
+      "sha256": "498816404f7b086c8456813091623d27add5e3fe2c009fac20f22f6ead4f4afe"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/BookingServiceImpl.java",
+      "lines": 195,
+      "sha256": "e5c3892b483473e429bbbdd0fc2611dff8ae8db1aa60b6e994c09d5e1f245876"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/ChuSanFcmServiceImpl.java",
+      "lines": 43,
+      "sha256": "9a416af902c7af81275c9e6cd576c9fd6024479ded044e13a65c6d23490cd51e"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/ChuSanFcmTokenServiceImpl.java",
+      "lines": 40,
+      "sha256": "56dc9c509bd1725d9d03567b6ac0aa77e36142678fb6c60537fbd8982ccfd04c"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/ChuSanNotificationServiceImpl.java",
+      "lines": 27,
+      "sha256": "3624913d0311a2499b6554beeddd601f2887b92c0b14d9d10a163d8c25192b60"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/ChuSanServiceImpl.java",
+      "lines": 79,
+      "sha256": "eaf014e83d160771bd3d754affb686248502c7082ba61de22ec273044543b7bf"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/FcmServiceImpl.java",
+      "lines": 48,
+      "sha256": "24e9ff6f2c417a9c313fb95dc8e0655a2752339b16c79555c934b391bf52a6a5"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/feign/MomoFeignClient.java",
+      "lines": 28,
+      "sha256": "0319b99352f1ac17b1d1b7b254bca315b0c794d5a8290b111698a6014d999956"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/feign/package-info.java",
+      "lines": 28,
+      "sha256": "8e4afdaf78b79678b48e0fa29a214d8f153b9b62dbee543ae6a0a39f1c6995e6"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/FieldServiceImpl.java",
+      "lines": 34,
+      "sha256": "af9f8a2bdea903401f2b65ecd63a8edb7c67b78229f21de071927a045666e17b"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/iservice/IAuthService.java",
+      "lines": 12,
+      "sha256": "fa9f989db5f4110fb62d42a04da026d45461809a61ac7a85fb5d05da5e7c0b50"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/iservice/IBookingDetailService.java",
+      "lines": 18,
+      "sha256": "9fcd30a5e7d512da13a22c0416af19a76b2b4835d083b861246abc04180ce6ae"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/iservice/IBookingService.java",
+      "lines": 19,
+      "sha256": "5644bdfba0542b968220045804e0cdf030f8e75bfe3254e0370c944154fd3bfd"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/iservice/IChuSanFcmService.java",
+      "lines": 9,
+      "sha256": "cc687da0c392698ce872ef7e3f79becb14a0e5b997dcb81cccb6086a6bae64fa"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/iservice/IChuSanFcmTokenService.java",
+      "lines": 11,
+      "sha256": "bd872393871b5518707d1df1d928410a084d3c4d43ca45e9c20dba1cc7fdbec5"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/iservice/IChuSanNotificationService.java",
+      "lines": 9,
+      "sha256": "101924455502dc27c60a62b1ab707ac36e68639f0909f162c94853ebc3b0b4d8"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/iservice/IChuSanService.java",
+      "lines": 22,
+      "sha256": "ac56dd2d1dca377c07d2590ff54aa994a2445966d3f286df73c7506b1a57b6c0"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/iservice/IFcmService.java",
+      "lines": 11,
+      "sha256": "17d4c07d970b1561d0792518522279cd6e3624c3d16d59359a8427dec59f68d4"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/iservice/IFieldService.java",
+      "lines": 13,
+      "sha256": "275172eb0c785ea7abe8bdb2eb49107d7365c0885bc2be160529044638ec087a"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/iservice/INotificationService.java",
+      "lines": 11,
+      "sha256": "64d537e688de1567a2cb3f4ed5d38b032ad3735aedc852b82f119ed8038ec463"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/iservice/IPaymentService.java",
+      "lines": 49,
+      "sha256": "796d220862ee45e6c094b03f67a81889fb9bce4b1aab531d4d366516c020258e"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/iservice/IPricingService.java",
+      "lines": 22,
+      "sha256": "0f2976bcd2c09b0f92997d1718878fb1c5a7eae72ea587ba921dfc69c8bafe9e"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/iservice/IReviewService.java",
+      "lines": 24,
+      "sha256": "5c74319ce4c6f21b836f435dc0f000cedf8acb850528cb48f82c771a4600c25e"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/iservice/ISanService.java",
+      "lines": 23,
+      "sha256": "f59e3e147e48bbbaf4237426916276fd9e799b047e989d83c65e1c96771addb3"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/iservice/IUserService.java",
+      "lines": 22,
+      "sha256": "3a9d246e6e2c34538bae9df5a896388d2a84bfff5697199e894d970b0856e431"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/NotificationServiceImpl.java",
+      "lines": 54,
+      "sha256": "795ae6f9171a519ccb90bdd0f83f68eb1e8956cfe206cb01c39cbb25c16d3012"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/PaymentServiceImpl.java",
+      "lines": 442,
+      "sha256": "9434f9463f0264682f46336ffdec5a86631295e4d79c73cbdc05e32315a3a94a"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/PricingServiceImpl.java",
+      "lines": 167,
+      "sha256": "7463d45350027e02b0127896a68c8ba548459c20bf098215b8c151ac49bbc999"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/ReviewServiceImpl.java",
+      "lines": 82,
+      "sha256": "746f17ea9e1e2107b53e1d260422c3cfe9bed4f04adee01a70e6c60f4bf9dc75"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/SanServiceImpl.java",
+      "lines": 114,
+      "sha256": "a5c5c9a452f2428a15796d45de52848824faedc13d12bbbcfd5e19779bb1e710"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/service/UserServiceImpl.java",
+      "lines": 81,
+      "sha256": "5fd5d2a6732863adc30d7a89c4866005fbdd2862842ccbee2af92ba3a6ae9a3c"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/utils/DateUtils.java",
+      "lines": 44,
+      "sha256": "67e70a5c45673660234d3a4eaa197231982916728c40643226e22332daf3b7c5"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/utils/MomoSignatureUtil.java",
+      "lines": 133,
+      "sha256": "6c88d998a49bf8370888e022a4fde6351a6a72b1434432d305332cda77e27965"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/utils/NativeQueryUtils.java",
+      "lines": 86,
+      "sha256": "79070645f4e51decfad23d46b8d458e888d5fbb02107bb39ed0a6b0edd017e67"
+    },
+    {
+      "path": "demo/src/main/java/com/example/demo/utils/StringUtils.java",
+      "lines": 26,
+      "sha256": "818ff63df171f75c97e3b64ac8331ecd89a4aae846e22fb3694f60712f1c6989"
+    },
+    {
+      "path": "demo/src/main/resources/application.properties",
+      "lines": 100,
+      "sha256": "41473e06db3e90fb39333036f25bee2bcedb690e56ef8a040e5af6004adb87a0"
+    },
+    {
+      "path": "demo/src/main/resources/db/migration/001_widen_matkhau_for_bcrypt.sql",
+      "lines": 33,
+      "sha256": "7ce58df81cb521f975e793e4f387a784563920d7bd5561e50f66a465bca5d112"
+    },
+    {
+      "path": "demo/src/main/resources/db/migration/002_create_payment_transaction.sql",
+      "lines": 62,
+      "sha256": "1ce148dc5aada752e13402e36f62c20ccffec91c07eaeb3c657b9e4b362d12d8"
+    },
+    {
+      "path": "demo/src/main/resources/db/migration/003_create_booking_idempotency.sql",
+      "lines": 44,
+      "sha256": "9652d99b6e01c9ce5280d33fc493d132c4129b62f9bd6324ffd64ae18a50ac88"
+    },
+    {
+      "path": "demo/src/main/resources/db/migration/004_seed_price_club3.sql",
+      "lines": 71,
+      "sha256": "2e0dc3fb973f0d5b5528db446303e4d009b7b0746f9db1d9da9e86854969d7e3"
+    },
+    {
+      "path": "demo/src/main/resources/db/migration/005_seed_20_san.sql",
+      "lines": 150,
+      "sha256": "20b4f096fe568220c7790f5fa05a4a7514a278147789d9272bcab64eb022a3ea"
+    },
+    {
+      "path": "demo/src/main/resources/db/migration/006_seed_chu_san.sql",
+      "lines": 125,
+      "sha256": "babcd88b92221368260c5aea2f226113d2d58a30b67eebf981f470c97dd19953"
+    },
+    {
+      "path": "demo/src/main/resources/db/migration/007_add_toa_do_san.sql",
+      "lines": 45,
+      "sha256": "011b207ba905413035c170ccf7189dfbefae0f11ad3ac0e57adf4c31cc9330aa"
+    },
+    {
+      "path": "demo/src/main/resources/db/migration/008_seed_toa_do_san.sql",
+      "lines": 86,
+      "sha256": "b7a33ba6ddbb9d95b7251590cf9d21a38b832651e80eed62913af1290a43b341"
+    },
+    {
+      "path": "demo/src/main/resources/db/migration/009_danhgia_unique.sql",
+      "lines": 81,
+      "sha256": "6f709e2139e4752862b86ad16d2372eced8368d5cb5eb8cf7218fec0c93528eb"
+    },
+    {
+      "path": "demo/src/test/java/com/example/demo/DemoApplicationTests.java",
+      "lines": 13,
+      "sha256": "c7eaaa4be4a9d1d13f14e88d059ee7149b2b0fa1543c437bf7fe55084abf6c61"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use case đặt sân Pickleball</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: tài liệu một cột; mỗi sơ đồ nằm trong khung tràn ngang riêng, bảng đặc tả ngay dưới. */
+  :root {
+    --bg: #f6f7f6; --surface: #ffffff; --ink: #15201d; --ink-soft: #5a6b66;
+    --line: #dde4e1; --accent: #00897b; --accent-soft: #e0f0ed;
+    --good: #2e7d32; --warn: #b26a00; --crit: #b3261e;
+    --font-display: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #101715; --surface: #182220; --ink: #e8efec; --ink-soft: #9aaaa5;
+    --line: #2b3734; --accent: #4db6ac; --accent-soft: #1d2f2c;
+    --good: #81c784; --warn: #e0a33a; --crit: #e57373; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #101715; --surface: #182220; --ink: #e8efec; --ink-soft: #9aaaa5;
+    --line: #2b3734; --accent: #4db6ac; --accent-soft: #1d2f2c;
+    --good: #81c784; --warn: #e0a33a; --crit: #e57373; color-scheme: dark; }
+
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.65; }
+  .wrap { max-width: 980px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 40px 64px; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(26px, 4.6vw, 36px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  h2 { font-size: clamp(19px, 3.2vw, 24px); font-weight: 800; letter-spacing: -0.01em; }
+  h3 { font-size: 15.5px; font-weight: 600; }
+  p { margin: 0; }
+  .masthead { display: flex; flex-direction: column; gap: 12px; padding-bottom: 24px; border-bottom: 2px solid var(--accent); }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .lede { color: var(--ink-soft); max-width: 64ch; }
+  section { margin-top: 48px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .sec-num { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent); }
+  .sec-note { color: var(--ink-soft); max-width: 70ch; margin-bottom: 18px; }
+  .figure { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px; overflow-x: auto; }
+  .figure pre.mermaid { margin: 0; min-width: 560px; }
+  figcaption { font-size: 12.5px; color: var(--ink-soft); margin-top: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  .tablebox { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.mono { font-family: var(--font-mono); font-size: 12.5px; white-space: nowrap; }
+  code { font-family: var(--font-mono); font-size: 0.92em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+  .callout { border-left: 3px solid var(--accent); background: var(--surface); padding: 14px 16px; border-radius: 0 8px 8px 0; display: flex; flex-direction: column; gap: 6px; margin-top: 18px; }
+  .callout strong { font-family: var(--font-display); }
+  .callout p { color: var(--ink-soft); font-size: 13.5px; }
+  .status { display: inline-flex; align-items: center; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .s-done { color: var(--good); border: 1px solid var(--good); }
+  .s-part { color: var(--warn); border: 1px solid var(--warn); }
+  .s-none { color: var(--crit); border: 1px solid var(--crit); }
+  nav.docnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  nav.docnav span, nav.docnav a { font-size: 12px; font-family: var(--font-mono); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); color: var(--ink-soft); text-decoration: none; }
+  nav.docnav span.here { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 12.5px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <span class="eyebrow">Tài liệu phân tích · 01 / 04</span>
+    <h1>Sơ đồ use case</h1>
+    <p class="lede">Toàn bộ chức năng hệ thống đặt sân Pickleball đang có, theo từng tác nhân. Danh sách dựng từ 24 endpoint thực tế của backend và các màn hình của app, không phải từ bản thiết kế dự kiến.</p>
+    <nav class="docnav">
+      <span class="here">01 Use case</span>
+      <span>02 Thực thể</span>
+      <span>03 Activity</span>
+      <span>04 Sequence</span>
+    </nav>
+  </header>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">1.1</span><h2>Tác nhân</h2></div>
+    <p class="sec-note">Năm tác nhân, trong đó hai là hệ thống ngoài. Phân biệt <strong>Khách</strong> và <strong>Người dùng</strong> vì ranh giới này quyết định endpoint nào cần JWT.</p>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Tác nhân</th><th>Loại</th><th>Mô tả</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Khách</strong></td><td>Người</td><td>Chưa đăng nhập. Xem được sân, giá, đánh giá nhưng không đặt được.</td></tr>
+          <tr><td><strong>Người dùng</strong></td><td>Người</td><td>Đã đăng nhập, có JWT. Kế thừa toàn bộ quyền của Khách.</td></tr>
+          <tr><td><strong>Chủ sân</strong></td><td>Người</td><td>Tài khoản riêng, bảng <code>chuSan</code>, đăng nhập bằng endpoint riêng.</td></tr>
+          <tr><td><strong>Trợ lý AI</strong></td><td>Hệ thống</td><td>Dịch vụ Python. Tư vấn và đề xuất đơn, không có quyền ghi.</td></tr>
+          <tr><td><strong>Cổng MoMo</strong></td><td>Hệ thống ngoài</td><td>Gọi ngược về server qua IPN để báo kết quả thanh toán.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">1.2</span><h2>Sơ đồ tổng thể</h2></div>
+    <p class="sec-note">Khung chữ nhật là ranh giới hệ thống. Người dùng kế thừa Khách, nên các chức năng xem không vẽ lại ở nhánh Người dùng.</p>
+
+    <figure class="figure">
+      <pre class="mermaid">
+flowchart LR
+    Khach(("Khách"))
+    User(("Người dùng"))
+    Owner(("Chủ sân"))
+    AI(("Trợ lý AI"))
+    MoMo(("Cổng MoMo"))
+
+    subgraph HT["HỆ THỐNG ĐẶT SÂN PICKLEBALL"]
+        direction TB
+
+        subgraph G1["Tra cứu"]
+            UC1["Xem danh sách sân"]
+            UC2["Tìm sân gần tôi"]
+            UC3["Xem bảng giá theo khung giờ"]
+            UC4["Xem khung giờ đã đặt"]
+            UC5["Xem đánh giá sân"]
+        end
+
+        subgraph G2["Tài khoản"]
+            UC6["Đăng ký"]
+            UC7["Đăng nhập"]
+            UC8["Đăng xuất"]
+            UC9["Xem hồ sơ"]
+            UC10["Đăng ký thiết bị nhận thông báo"]
+        end
+
+        subgraph G3["Đặt sân"]
+            UC11["Hỏi giá trước khi đặt"]
+            UC12["Đặt sân"]
+            UC13["Xem lịch sử đặt sân"]
+        end
+
+        subgraph G4["Thanh toán"]
+            UC14["Tạo giao dịch MoMo"]
+            UC15["Tra trạng thái thanh toán"]
+            UC16["Nhận kết quả từ MoMo"]
+        end
+
+        subgraph G5["Đánh giá"]
+            UC17["Đánh giá sân đã đặt"]
+        end
+
+        subgraph G6["Thông báo"]
+            UC18["Xem thông báo (chưa bật)"]
+            UC19["Đánh dấu đã đọc (chưa bật)"]
+        end
+
+        subgraph G7["Trợ lý"]
+            UC20["Hỏi đáp về sân"]
+            UC21["Nhờ trợ lý tư vấn sân"]
+            UC22["Nhờ trợ lý đề xuất đơn"]
+        end
+
+        subgraph G8["Chủ sân"]
+            UC23["Đăng ký chủ sân"]
+            UC24["Đăng nhập chủ sân"]
+            UC25["Xem thông tin chủ sân"]
+            UC26["Nhận thông báo đơn mới"]
+        end
+    end
+
+    Khach --- UC1
+    Khach --- UC2
+    Khach --- UC3
+    Khach --- UC4
+    Khach --- UC5
+    Khach --- UC6
+    Khach --- UC7
+
+    User --- UC8
+    User --- UC9
+    User --- UC10
+    User --- UC11
+    User --- UC12
+    User --- UC13
+    User --- UC14
+    User --- UC15
+    User --- UC17
+    User --- UC18
+    User --- UC19
+    User --- UC20
+    User --- UC21
+    User --- UC22
+
+    Owner --- UC23
+    Owner --- UC24
+    Owner --- UC25
+    Owner --- UC26
+
+    AI --- UC11
+    MoMo --- UC16
+      </pre>
+      <figcaption>26 use case. Đường nối là quan hệ tham gia, không có hướng.</figcaption>
+    </figure>
+
+    <div class="callout">
+      <strong>Hai quan hệ đáng chú ý trong sơ đồ</strong>
+      <p><code>UC12 Đặt sân</code> <strong>include</strong> <code>UC11 Hỏi giá</code>: server luôn tính lại giá khi tạo đơn, không phải bước tuỳ chọn. Và <code>UC22</code> nối tới <code>UC11</code> chứ không nối tới <code>UC12</code> — trợ lý AI chỉ được hỏi giá, việc tạo đơn vẫn do người dùng bấm xác nhận.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">1.3</span><h2>Đặc tả use case</h2></div>
+    <p class="sec-note">Mỗi use case kèm endpoint thật và điều kiện truy cập. Cột trạng thái cho biết phần nào đã chạy được đầy đủ.</p>
+
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Mã</th><th>Use case</th><th>Tác nhân</th><th>Endpoint</th><th>Quyền</th><th>Trạng thái</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">UC1</td><td>Xem danh sách sân</td><td>Khách</td><td class="mono">GET /api/sans</td><td>Công khai</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC2</td><td>Tìm sân gần tôi</td><td>Khách</td><td class="mono">GET /api/sans?lat&amp;lng</td><td>Công khai</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC3</td><td>Xem bảng giá</td><td>Khách</td><td class="mono">GET /api/fields/{id}/prices</td><td>Công khai</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC4</td><td>Xem khung giờ đã đặt</td><td>Khách</td><td class="mono">GET /api/bookings/booked-fields</td><td>Công khai</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC5</td><td>Xem đánh giá sân</td><td>Khách</td><td class="mono">GET /api/reviews/{sanId}</td><td>Công khai</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC6</td><td>Đăng ký</td><td>Khách</td><td class="mono">POST /api/user/register</td><td>Công khai</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC7</td><td>Đăng nhập</td><td>Khách</td><td class="mono">POST /api/auth/login</td><td>Công khai</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC8</td><td>Đăng xuất</td><td>Người dùng</td><td class="mono">POST /api/user/logout</td><td>Công khai</td><td><span class="status s-part">Một phần</span></td></tr>
+          <tr><td class="mono">UC9</td><td>Xem hồ sơ</td><td>Người dùng</td><td class="mono">GET /api/users/profile</td><td>JWT</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC10</td><td>Đăng ký thiết bị nhận thông báo</td><td>Người dùng</td><td class="mono">PUT /api/users/{id}/fcm-token</td><td>Mở</td><td><span class="status s-part">Một phần</span></td></tr>
+          <tr><td class="mono">UC11</td><td>Hỏi giá trước khi đặt</td><td>Người dùng, AI</td><td class="mono">POST /api/bookings/quote</td><td>JWT</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC12</td><td>Đặt sân</td><td>Người dùng</td><td class="mono">POST /api/bookings</td><td>JWT</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC13</td><td>Xem lịch sử đặt sân</td><td>Người dùng</td><td class="mono">GET /api/bookings/booked-user</td><td>JWT</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC14</td><td>Tạo giao dịch MoMo</td><td>Người dùng</td><td class="mono">POST /api/payment/create-momo</td><td>JWT + chủ đơn</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC15</td><td>Tra trạng thái thanh toán</td><td>Người dùng</td><td class="mono">GET /api/payment/check-status</td><td>JWT + chủ đơn</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC16</td><td>Nhận kết quả từ MoMo</td><td>Cổng MoMo</td><td class="mono">POST /api/payment/momo-ipn</td><td>Chữ ký HMAC</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC17</td><td>Đánh giá sân đã đặt</td><td>Người dùng</td><td class="mono">POST /api/reviews</td><td>JWT + đã từng đặt</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC18</td><td>Xem thông báo</td><td>Người dùng</td><td class="mono">— chưa bật</td><td>—</td><td><span class="status s-none">Chưa có</span></td></tr>
+          <tr><td class="mono">UC19</td><td>Đánh dấu đã đọc</td><td>Người dùng</td><td class="mono">— chưa bật</td><td>—</td><td><span class="status s-none">Chưa có</span></td></tr>
+          <tr><td class="mono">UC20</td><td>Hỏi đáp về sân</td><td>Người dùng</td><td class="mono">POST /chat · intent faq</td><td>JWT</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC21</td><td>Nhờ trợ lý tư vấn sân</td><td>Người dùng</td><td class="mono">POST /chat · intent advisory</td><td>JWT</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC22</td><td>Nhờ trợ lý đề xuất đơn</td><td>Người dùng</td><td class="mono">POST /chat · intent booking</td><td>JWT</td><td><span class="status s-part">Một phần</span></td></tr>
+          <tr><td class="mono">UC23</td><td>Đăng ký chủ sân</td><td>Chủ sân</td><td class="mono">POST /api/chu-san/register</td><td>Công khai</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC24</td><td>Đăng nhập chủ sân</td><td>Chủ sân</td><td class="mono">POST /api/chu-san/login</td><td>Công khai</td><td><span class="status s-done">Xong</span></td></tr>
+          <tr><td class="mono">UC25</td><td>Xem thông tin chủ sân</td><td>Chủ sân</td><td class="mono">GET /api/chu-san/me/{id}</td><td>Mở</td><td><span class="status s-part">Một phần</span></td></tr>
+          <tr><td class="mono">UC26</td><td>Nhận thông báo đơn mới</td><td>Chủ sân</td><td class="mono">POST /api/fcm/save-token</td><td>Mở</td><td><span class="status s-part">Một phần</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Vì sao có những dòng ghi "Một phần"</strong>
+      <p><strong>Chưa có:</strong> <code>UC18</code> và <code>UC19</code> — lớp lưu và bắn thông báo đã chạy (<code>NotificationServiceImpl</code> + <code>BookingNotificationListener</code> ghi vào bảng <code>notifications</code>), nhưng <code>NotificationController</code> đang bị comment toàn bộ nên app <em>không có API nào để đọc</em> danh sách thông báo.</p><p><strong>Chạy được nhưng chưa siết quyền:</strong> <code>UC10</code>, <code>UC25</code>, <code>UC26</code> đang để mở, chỉ cần biết <code>id</code> là gọi được dữ liệu người khác. <code>UC8</code> đăng xuất mới xoá token phía client, server chưa thu hồi. <code>UC22</code> đã đề xuất được đơn nhưng chưa kiểm thử hội thoại nhiều lượt.</p>
+    </div>
+  </section>
+
+  <footer>Lập từ mã nguồn backend, app Flutter và AI service · 28/10/2026</footer>
+</div>
+<style>
+  /* Chi ap dung cho ban tai ve: canh in ra PDF bang Ctrl+P */
+  @media print {
+    body { background: #fff; color: #000; }
+    .figure, .tablebox, .callout, .toc, .actors { break-inside: avoid; page-break-inside: avoid; }
+    section { break-inside: avoid-page; }
+    nav.docnav { display: none; }
+  }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>
+  // Trinh duyet thuong khong co san mermaid nhu trinh xem artifact, phai tu nap.
+  // Chon theme theo cai dat sang/toi cua he dieu hanh.
+  (function () {
+    var toi = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: toi ? 'dark' : 'default',
+      securityLevel: 'loose',
+      flowchart: { useMaxWidth: false, htmlLabels: true },
+      er: { useMaxWidth: false },
+      sequence: { useMaxWidth: false }
+    });
+  })();
+</script>
+</body>
+</html>

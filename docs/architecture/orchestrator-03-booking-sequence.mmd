@@ -1,0 +1,39 @@
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant C as Client ngoài repo
+    participant A as AI graph
+    participant L as LLM
+    participant Q as Qdrant
+    participant J as Backend Java
+    participant D as SQL Server
+    U->>C: Muốn đặt sân, ngày, giờ, thời lượng
+    C->>A: POST /chat + history + Authorization
+    A->>L: Router phân loại
+    L-->>A: booking
+    A->>Q: san_profile top-4 làm gợi ý
+    A->>L: Trích JSON từ hội thoại
+    L-->>A: club_name, date, time_start, duration_minutes
+    alt Thiếu trường
+        A-->>C: Hỏi lại, proposal=null
+    else Đủ trường
+        A->>Q: Resolve club top-1
+        Q-->>A: Hồ sơ có san_id và open_hours
+        A->>A: Cắt slot 30 phút, kiểm giờ/ngày
+        A->>J: GET /api/fields/{clubId}/prices
+        J-->>A: nameField, timeRange, price
+        A->>J: GET /api/bookings/booked-fields?clubId=
+        J-->>A: booking_date, field_id, time_start, time_end
+        A->>A: Chọn sân con trống đầu tiên theo tên
+        A->>J: POST /api/bookings/quote + JWT người dùng
+        J->>D: Đọc bảng giá
+        J-->>A: totalHour, totalPrice, items
+        A-->>C: answer + proposal, chưa lưu đơn
+        C-->>U: Hiển thị đề xuất theo hợp đồng client
+        U->>C: Xác nhận
+        C->>J: POST /api/bookings + JWT + Idempotency-Key
+        J->>J: Lấy userId từ JWT, tra key, tính lại giá
+        J->>D: Lưu booking, booking_detail, idempotency
+        J->>J: Phát BookingCreatedEvent, listener đồng bộ
+        J-->>C: Booking đã tạo
+    end

@@ -1,0 +1,31 @@
+erDiagram
+    notifications {
+        bigint id PK
+        bigint user_id
+        nvarchar title
+        nvarchar message
+        bigint related_id "trỏ tới booking"
+        bit is_read
+        datetime created_at
+    }
+    chu_san_notifications {
+        bigint id PK
+        bigint chu_san_id
+        nvarchar title
+        nvarchar message
+        bit is_read
+    }
+    ChuSanFcmToken {
+        bigint id PK
+        bigint chu_san_id
+        varchar fcm_token
+    }
+    kieuSan {
+        bigint id PK
+        nvarchar ten "chưa dùng"
+    }
+    lichSuDatSan {
+        bigint id PK
+        nvarchar ghiChu "chưa dùng"
+    }
+

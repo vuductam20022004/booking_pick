@@ -1,0 +1,9 @@
+flowchart LR
+    FAQ["data/faq.yaml"] --> DOC["Document có doc_id ổn định"]
+    DB[("SQL Server<br/>san · sanField · field · timeSlot")] -->|"SELECT lúc ingest"| DOC
+    DOC --> EMB["Embedder<br/>e5 query/passage prefix<br/>Chuẩn hóa none / augment / fold"]
+    EMB --> QD[("Qdrant<br/>faq và san_profile tách collection")]
+    QD -->|"Snapshot cho FAQ / tư vấn / resolve club"| AG["AI graph"]
+    DB -->|"Đọc bảng giá trực tiếp"| PR["PricingService Java"]
+    PR -->|"Giá quote"| AG
+    PR -->|"Giá tính lại lúc lưu"| BK["Booking Java"]

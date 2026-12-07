@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Mở chi tiết một sân
+    App->>BE: GET /api/fields/{clubId}/prices
+    BE->>DB: JOIN timeSlot, sanField, field
+    DB-->>BE: Giá từng sân con theo khung
+    BE-->>App: Bảng giá
+    App->>BE: GET /api/bookings/booked-fields?clubId
+    BE->>DB: Khung giờ đã có người đặt
+    DB-->>BE: Danh sách slot
+    BE-->>App: Slot đã đặt
+    App->>BE: GET /api/reviews/{sanId}
+    BE->>DB: JOIN danhGia với users
+    DB-->>BE: Danh sách đánh giá
+    BE-->>App: Đánh giá kèm tên người viết
+    App-->>U: Lưới chọn giờ, slot đã đặt bị khoá
+

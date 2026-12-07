@@ -1,0 +1,92 @@
+flowchart LR
+    Khach(("Khách"))
+    User(("Người dùng"))
+    Owner(("Chủ sân"))
+    AI(("Trợ lý AI"))
+    MoMo(("Cổng MoMo"))
+
+    subgraph HT["HỆ THỐNG ĐẶT SÂN PICKLEBALL"]
+        direction TB
+
+        subgraph G1["Tra cứu"]
+            UC1["Xem danh sách sân"]
+            UC2["Tìm sân gần tôi"]
+            UC3["Xem bảng giá theo khung giờ"]
+            UC4["Xem khung giờ đã đặt"]
+            UC5["Xem đánh giá sân"]
+        end
+
+        subgraph G2["Tài khoản"]
+            UC6["Đăng ký"]
+            UC7["Đăng nhập"]
+            UC8["Đăng xuất"]
+            UC9["Xem hồ sơ"]
+            UC10["Đăng ký thiết bị nhận thông báo"]
+        end
+
+        subgraph G3["Đặt sân"]
+            UC11["Hỏi giá trước khi đặt"]
+            UC12["Đặt sân"]
+            UC13["Xem lịch sử đặt sân"]
+        end
+
+        subgraph G4["Thanh toán"]
+            UC14["Tạo giao dịch MoMo"]
+            UC15["Tra trạng thái thanh toán"]
+            UC16["Nhận kết quả từ MoMo"]
+        end
+
+        subgraph G5["Đánh giá"]
+            UC17["Đánh giá sân đã đặt"]
+        end
+
+        subgraph G6["Thông báo"]
+            UC18["Xem thông báo (chưa bật)"]
+            UC19["Đánh dấu đã đọc (chưa bật)"]
+        end
+
+        subgraph G7["Trợ lý"]
+            UC20["Hỏi đáp về sân"]
+            UC21["Nhờ trợ lý tư vấn sân"]
+            UC22["Nhờ trợ lý đề xuất đơn"]
+        end
+
+        subgraph G8["Chủ sân"]
+            UC23["Đăng ký chủ sân"]
+            UC24["Đăng nhập chủ sân"]
+            UC25["Xem thông tin chủ sân"]
+            UC26["Nhận thông báo đơn mới"]
+        end
+    end
+
+    Khach --- UC1
+    Khach --- UC2
+    Khach --- UC3
+    Khach --- UC4
+    Khach --- UC5
+    Khach --- UC6
+    Khach --- UC7
+
+    User --- UC8
+    User --- UC9
+    User --- UC10
+    User --- UC11
+    User --- UC12
+    User --- UC13
+    User --- UC14
+    User --- UC15
+    User --- UC17
+    User --- UC18
+    User --- UC19
+    User --- UC20
+    User --- UC21
+    User --- UC22
+
+    Owner --- UC23
+    Owner --- UC24
+    Owner --- UC25
+    Owner --- UC26
+
+    AI --- UC11
+    MoMo --- UC16
+

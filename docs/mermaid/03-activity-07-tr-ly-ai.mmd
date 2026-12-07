@@ -1,0 +1,21 @@
+flowchart TD
+    A([Người dùng gõ câu hỏi]) --> B["POST /chat kèm JWT và lịch sử"]
+    B --> C["Nút router hỏi LLM phân loại"]
+    C --> D{"Loại câu hỏi?"}
+    D -- faq --> E["Tìm trong Qdrant<br/>Trả lời theo tài liệu"]
+    D -- advisory --> F["Tìm sân phù hợp<br/>So sánh và gợi ý"]
+    D -- booking --> G["Trích sân, ngày, giờ, thời lượng"]
+    G --> H{"Đủ thông tin?"}
+    H -- Chưa --> I["Hỏi lại phần còn thiếu"]
+    I --> A
+    H -- Đủ --> J["Tìm sân khớp trong Qdrant"]
+    J --> K["Hỏi khung giờ đã đặt từ backend"]
+    K --> L["POST /quote bằng JWT của người dùng"]
+    L --> M["Dựng proposal: sân, giờ, giá"]
+    M --> N([App vẽ thẻ xác nhận])
+    N --> O{"Người dùng bấm xác nhận?"}
+    O -- Có --> P([Sang luồng đặt sân 3.3])
+    O -- Không --> Q([Kết thúc hội thoại])
+    E --> R([Trả lời văn bản])
+    F --> R
+

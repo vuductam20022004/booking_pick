@@ -1,0 +1,23 @@
+flowchart TD
+    A([Mở app]) --> B["Màn hình chờ đọc token đã lưu"]
+    B --> C{"Có token hợp lệ?"}
+    C -- Có --> Z([Vào màn hình chính])
+    C -- Không --> D[Màn hình đăng nhập]
+    D --> E{"Đã có tài khoản?"}
+    E -- Chưa --> F[Nhập họ tên, email, SĐT, mật khẩu]
+    F --> G{"Email hoặc SĐT đã tồn tại?"}
+    G -- Có --> H["Báo lỗi EMAIL_EXISTED<br/>hoặc PHONE_EXISTED"]
+    H --> F
+    G -- Chưa --> I["Băm mật khẩu BCrypt<br/>Lưu bảng users"]
+    I --> D
+    E -- Rồi --> J[Nhập email và mật khẩu]
+    J --> K{"Email tồn tại?"}
+    K -- Không --> L["Trả 401 Sai email hoặc mật khẩu"]
+    K -- Có --> M{"Mật khẩu khớp băm?"}
+    M -- Không --> L
+    L --> J
+    M -- Có --> N["Sinh JWT, trả về app"]
+    N --> O["Lưu token vào TokenStorage"]
+    O --> P["Gửi FCM token của thiết bị"]
+    P --> Z
+

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity đặt sân Pickleball</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: tài liệu một cột, mỗi luồng là một mục đánh số với sơ đồ trong khung tràn ngang. */
+  :root {
+    --bg: #f6f7f6; --surface: #ffffff; --ink: #15201d; --ink-soft: #5a6b66;
+    --line: #dde4e1; --accent: #00897b; --accent-soft: #e0f0ed;
+    --good: #2e7d32; --warn: #b26a00; --crit: #b3261e;
+    --font-display: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #101715; --surface: #182220; --ink: #e8efec; --ink-soft: #9aaaa5;
+    --line: #2b3734; --accent: #4db6ac; --accent-soft: #1d2f2c;
+    --good: #81c784; --warn: #e0a33a; --crit: #e57373; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #101715; --surface: #182220; --ink: #e8efec; --ink-soft: #9aaaa5;
+    --line: #2b3734; --accent: #4db6ac; --accent-soft: #1d2f2c;
+    --good: #81c784; --warn: #e0a33a; --crit: #e57373; color-scheme: dark; }
+
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.65; }
+  .wrap { max-width: 980px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 40px 64px; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(26px, 4.6vw, 36px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  h2 { font-size: clamp(19px, 3.2vw, 24px); font-weight: 800; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  .masthead { display: flex; flex-direction: column; gap: 12px; padding-bottom: 24px; border-bottom: 2px solid var(--accent); }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .lede { color: var(--ink-soft); max-width: 64ch; }
+  section { margin-top: 48px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .sec-num { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent); }
+  .sec-note { color: var(--ink-soft); max-width: 70ch; margin-bottom: 18px; }
+  .figure { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px; overflow-x: auto; }
+  .figure pre.mermaid { margin: 0; min-width: 540px; }
+  figcaption { font-size: 12.5px; color: var(--ink-soft); margin-top: 10px; }
+  code { font-family: var(--font-mono); font-size: 0.92em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+  .callout { border-left: 3px solid var(--accent); background: var(--surface); padding: 14px 16px; border-radius: 0 8px 8px 0; display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
+  .callout.risk { border-left-color: var(--crit); }
+  .callout strong { font-family: var(--font-display); }
+  .callout p { color: var(--ink-soft); font-size: 13.5px; }
+  .toc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-top: 22px; }
+  .toc ol { margin: 0; padding-left: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 20px; font-size: 13.5px; }
+  nav.docnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  nav.docnav span { font-size: 12px; font-family: var(--font-mono); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); color: var(--ink-soft); }
+  nav.docnav span.here { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 12.5px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <span class="eyebrow">Tài liệu phân tích · 03 / 04</span>
+    <h1>Sơ đồ hoạt động</h1>
+    <p class="lede">Tám luồng nghiệp vụ của hệ thống, mỗi luồng một sơ đồ. Các nhánh rẽ và nhánh lỗi được vẽ đúng như mã đang xử lý, kể cả những nhánh mà người dùng ít khi gặp.</p>
+    <nav class="docnav">
+      <span>01 Use case</span>
+      <span>02 Thực thể</span>
+      <span class="here">03 Activity</span>
+      <span>04 Sequence</span>
+    </nav>
+    <div class="toc">
+      <ol>
+        <li>Đăng ký và đăng nhập</li>
+        <li>Tìm sân</li>
+        <li>Đặt sân</li>
+        <li>Thanh toán MoMo</li>
+        <li>Đánh giá sân</li>
+        <li>Thông báo</li>
+        <li>Trợ lý AI</li>
+        <li>Chủ sân</li>
+      </ol>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">3.1</span><h2>Đăng ký và đăng nhập</h2></div>
+    <p class="sec-note">Hai luồng vào hệ thống. Mật khẩu lưu dạng băm BCrypt; mọi so khớp đi qua <code>passwordEncoder.matches</code>.</p>
+    <figure class="figure">
+      <pre class="mermaid">
+flowchart TD
+    A([Mở app]) --> B["Màn hình chờ đọc token đã lưu"]
+    B --> C{"Có token hợp lệ?"}
+    C -- Có --> Z([Vào màn hình chính])
+    C -- Không --> D[Màn hình đăng nhập]
+    D --> E{"Đã có tài khoản?"}
+    E -- Chưa --> F[Nhập họ tên, email, SĐT, mật khẩu]
+    F --> G{"Email hoặc SĐT đã tồn tại?"}
+    G -- Có --> H["Báo lỗi EMAIL_EXISTED<br/>hoặc PHONE_EXISTED"]
+    H --> F
+    G -- Chưa --> I["Băm mật khẩu BCrypt<br/>Lưu bảng users"]
+    I --> D
+    E -- Rồi --> J[Nhập email và mật khẩu]
+    J --> K{"Email tồn tại?"}
+    K -- Không --> L["Trả 401 Sai email hoặc mật khẩu"]
+    K -- Có --> M{"Mật khẩu khớp băm?"}
+    M -- Không --> L
+    L --> J
+    M -- Có --> N["Sinh JWT, trả về app"]
+    N --> O["Lưu token vào TokenStorage"]
+    O --> P["Gửi FCM token của thiết bị"]
+    P --> Z
+      </pre>
+      <figcaption>Thông báo lỗi cố tình không phân biệt "sai email" với "sai mật khẩu", tránh để lộ email nào đã đăng ký.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">3.2</span><h2>Tìm sân</h2></div>
+    <p class="sec-note">Hai chế độ xem. Nhánh vị trí có bốn cách thất bại, tất cả đều quay về danh sách thường chứ không chặn màn hình.</p>
+    <figure class="figure">
+      <pre class="mermaid">
+flowchart TD
+    A([Mở danh sách sân]) --> B["GET /api/sans<br/>Thứ tự mặc định"]
+    B --> C{"Người dùng bấm Gần tôi?"}
+    C -- Không --> Z([Hiển thị danh sách])
+    C -- Có --> D{"Dịch vụ vị trí bật?"}
+    D -- Không --> E["Nhắc bật GPS<br/>Nút mở Cài đặt"]
+    D -- Có --> F{"Đã có quyền?"}
+    F -- Chưa --> G[Hiện hộp thoại xin quyền]
+    G --> H{"Người dùng chọn gì?"}
+    H -- Từ chối --> I["Nhắc chưa cho phép<br/>Nút Thử lại"]
+    H -- Từ chối vĩnh viễn --> J["Nhắc mở Cài đặt ứng dụng"]
+    H -- Đồng ý --> K[Lấy toạ độ, chờ tối đa 10 giây]
+    F -- Rồi --> K
+    K --> L{"Lấy được trong 10 giây?"}
+    L -- Không --> M["Nhắc chưa lấy được vị trí<br/>Nút Thử lại"]
+    L -- Có --> N["GET /api/sans kèm lat, lng"]
+    N --> O["Tính Haversine trong SQL<br/>Sắp xếp gần trước"]
+    O --> P{"Có truyền bán kính?"}
+    P -- Có --> Q["Loại sân chưa có toạ độ"]
+    P -- Không --> R["Giữ sân chưa có toạ độ<br/>Xếp cuối danh sách"]
+    Q --> Z
+    R --> Z
+    E --> Z
+    I --> Z
+    J --> Z
+    M --> Z
+      </pre>
+      <figcaption>Bốn nhánh thất bại đều dẫn về <code>Z</code>: danh sách sân vẫn hiện, chỉ không sắp theo khoảng cách.</figcaption>
+    </figure>
+    <div class="callout">
+      <strong>Nguyên tắc thiết kế ở đây</strong>
+      <p>Từ chối quyền vị trí không phải là lý do để người dùng mất luôn danh sách sân. Lời nhắc là một dải mảnh phía trên danh sách, không phải hộp thoại chặn màn hình.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">3.3</span><h2>Đặt sân</h2></div>
+    <p class="sec-note">Luồng chính của hệ thống. Giá do server tính lại từ bảng giá; số tiền client gửi lên bị bỏ qua.</p>
+    <figure class="figure">
+      <pre class="mermaid">
+flowchart TD
+    A([Chọn sân]) --> B["GET bảng giá và khung giờ đã đặt"]
+    B --> C[Chọn ngày và các khung 30 phút]
+    C --> D["POST /api/bookings/quote"]
+    D --> E{"Sân có bảng giá cho khung này?"}
+    E -- Không --> F["400 PRICE_NOT_CONFIGURED<br/>Không cho đặt"]
+    F --> C
+    E -- Có --> G["Hiện tổng tiền server tính"]
+    G --> H[Chọn phương thức thanh toán]
+    H --> I["Sinh Idempotency-Key<br/>POST /api/bookings"]
+    I --> J{"Hợp lệ?"}
+    J -- "Thiếu trường" --> K["400 kèm tên trường thiếu"]
+    K --> C
+    J -- "Chưa đăng nhập" --> L["401"]
+    J -- Hợp lệ --> M{"Khoá này đã dùng?"}
+    M -- Rồi --> N["Trả lại đúng đơn cũ"]
+    M -- Chưa --> O["Lấy userId từ JWT<br/>Tính lại giá qua PricingService"]
+    O --> P["Lưu booking và booking_detail"]
+    P --> Q["Phát sự kiện BookingCreated"]
+    Q --> R{"Thanh toán MoMo?"}
+    N --> S([Hiện đơn đã tạo])
+    R -- Không --> S
+    R -- Có --> T([Sang luồng thanh toán])
+      </pre>
+      <figcaption>Nhánh <code>M</code> là lý do bấm đặt hai lần hoặc mất mạng giữa chừng vẫn chỉ ra một đơn.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">3.4</span><h2>Thanh toán MoMo</h2></div>
+    <p class="sec-note">Có hai đường chạy song song: app hỏi trạng thái theo chu kỳ, còn MoMo gọi ngược về server. IPN mới là nguồn sự thật.</p>
+    <figure class="figure">
+      <pre class="mermaid">
+flowchart TD
+    A([Đơn đã tạo]) --> B["POST /api/payment/create-momo"]
+    B --> C{"Đơn thuộc người gọi?"}
+    C -- Không --> D["403"]
+    C -- Có --> E["Đọc total_price của đơn<br/>Bỏ qua số tiền client gửi"]
+    E --> F{"Số tiền trong hạn mức?"}
+    F -- Không --> G["400 PAYMENT_INVALID_AMOUNT"]
+    F -- Có --> H{"Đã có giao dịch cùng orderId?"}
+    H -- Rồi --> I["Trả lại giao dịch cũ"]
+    H -- Chưa --> J["Ký HMAC, gọi API MoMo"]
+    J --> K{"MoMo nhận?"}
+    K -- Không --> L["502 PAYMENT_GATEWAY_UNAVAILABLE<br/>Không lưu giao dịch treo"]
+    K -- Có --> M["Lưu payment_transaction PENDING<br/>Trả qrCodeUrl và deeplink"]
+    I --> N[Hiện mã QR hoặc mở app MoMo]
+    M --> N
+    N --> O[Người dùng trả tiền]
+    O --> P["MoMo gọi POST /momo-ipn"]
+    P --> Q{"Chữ ký HMAC đúng?"}
+    Q -- Không --> R["Bỏ qua dữ liệu<br/>Vẫn trả 204"]
+    Q -- Có --> S["Cập nhật trạng thái<br/>Phát sự kiện PaymentSucceeded"]
+    N --> T["App hỏi check-status mỗi 3 giây"]
+    T --> U{"Đã chốt trạng thái?"}
+    U -- Chưa --> V["Hỏi thẳng MoMo"]
+    V --> T
+    U -- Rồi --> W([Báo kết quả cho người dùng])
+    S --> W
+      </pre>
+      <figcaption>IPN luôn trả 204 kể cả khi chữ ký sai, theo đặc tả MoMo — trả lỗi sẽ khiến MoMo gửi lại nhiều lần.</figcaption>
+    </figure>
+    <div class="callout risk">
+      <strong>Điểm yếu còn lại</strong>
+      <p>Server chưa đối chiếu số tiền MoMo báo về trong IPN với số tiền của đơn. Nếu cổng báo sai số, hệ thống ghi nhận theo những gì nhận được.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">3.5</span><h2>Đánh giá sân</h2></div>
+    <p class="sec-note">Ba lớp chặn, trong đó lớp thứ ba mới là lớp thực sự ngăn bơm sao.</p>
+    <figure class="figure">
+      <pre class="mermaid">
+flowchart TD
+    A([Mở màn hình đánh giá]) --> B[Chọn số sao và viết bình luận]
+    B --> C["POST /api/reviews"]
+    C --> D{"Có JWT?"}
+    D -- Không --> E["401"]
+    D -- Có --> F{"soSao trong 1 đến 5?"}
+    F -- Không --> G["400 soSao phải từ 1 đến 5"]
+    G --> B
+    F -- Có --> H{"Người này từng đặt sân đó?"}
+    H -- Chưa --> I["403 Chỉ người đã từng đặt<br/>sân này mới đánh giá được"]
+    H -- Rồi --> J{"Đã đánh giá sân này?"}
+    J -- Rồi --> K["Sửa đánh giá cũ"]
+    J -- Chưa --> L["Thêm đánh giá mới"]
+    K --> M["Tính lại điểm trung bình<br/>từ bảng danhGia"]
+    L --> M
+    M --> N([Danh sách sân hiện điểm mới])
+      </pre>
+      <figcaption>Ràng buộc duy nhất <code>(san_id, user_id)</code> ở CSDL là lớp chặn cuối, phòng khi logic ứng dụng bị lách.</figcaption>
+    </figure>
+    <div class="callout">
+      <strong>Vì sao phải kiểm "đã từng đặt sân"</strong>
+      <p>Lấy danh tính từ JWT chỉ buộc kẻ bơm sao phải có tài khoản, mà tài khoản thì tạo hàng loạt được. Ràng buộc "đã từng đặt sân" bắt mỗi lượt đánh giá giả phải trả tiền một lần đặt sân.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">3.6</span><h2>Thông báo</h2></div>
+    <p class="sec-note">Luồng do hệ thống tự khởi động, không có người dùng bấm. Dùng cơ chế sự kiện của Spring nên việc gửi thông báo không làm chậm việc tạo đơn. Nửa sau của luồng (app đọc danh sách thông báo) <strong>chưa bật</strong> — xem phần nét đứt.</p>
+    <figure class="figure">
+      <pre class="mermaid">
+flowchart TD
+    A([Đơn được lưu]) --> B["Phát BookingCreatedEvent"]
+    B --> C["BookingNotificationListener nhận"]
+    C --> D["Ghi notifications cho người đặt"]
+    C --> E["Ghi chu_san_notifications cho chủ sân"]
+    E --> F{"Chủ sân có FCM token?"}
+    F -- Không --> G["Chỉ lưu trong CSDL"]
+    F -- Có --> H["Đẩy thông báo qua Firebase"]
+    I([Thanh toán thành công]) --> J["Phát PaymentSucceededEvent"]
+    J --> K["PaymentNotificationListener nhận"]
+    K --> D
+    D -.-> L["CHƯA BẬT: API đọc thông báo<br/>NotificationController còn bị comment"]
+    L -.-> M[Hiện danh sách thông báo]
+    M -.-> N{"Người dùng mở một thông báo?"}
+    N -. Có .-> O["PUT /{id}/read"]
+    O -.-> P([Đánh dấu đã đọc])
+    N -. Không .-> P
+      </pre>
+      <figcaption>Hai nguồn sự kiện, cùng đổ về một bảng thông báo cho người dùng. Phần nét đứt <strong>chưa chạy được</strong>: thông báo có được ghi vào CSDL nhưng app chưa có API để đọc.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">3.7</span><h2>Trợ lý AI</h2></div>
+    <p class="sec-note">Một nút định tuyến chia câu hỏi thành ba nhánh. Nhánh đặt sân dừng ở mức <em>đề xuất</em> — nó không có quyền tạo đơn.</p>
+    <figure class="figure">
+      <pre class="mermaid">
+flowchart TD
+    A([Người dùng gõ câu hỏi]) --> B["POST /chat kèm JWT và lịch sử"]
+    B --> C["Nút router hỏi LLM phân loại"]
+    C --> D{"Loại câu hỏi?"}
+    D -- faq --> E["Tìm trong Qdrant<br/>Trả lời theo tài liệu"]
+    D -- advisory --> F["Tìm sân phù hợp<br/>So sánh và gợi ý"]
+    D -- booking --> G["Trích sân, ngày, giờ, thời lượng"]
+    G --> H{"Đủ thông tin?"}
+    H -- Chưa --> I["Hỏi lại phần còn thiếu"]
+    I --> A
+    H -- Đủ --> J["Tìm sân khớp trong Qdrant"]
+    J --> K["Hỏi khung giờ đã đặt từ backend"]
+    K --> L["POST /quote bằng JWT của người dùng"]
+    L --> M["Dựng proposal: sân, giờ, giá"]
+    M --> N([App vẽ thẻ xác nhận])
+    N --> O{"Người dùng bấm xác nhận?"}
+    O -- Có --> P([Sang luồng đặt sân 3.3])
+    O -- Không --> Q([Kết thúc hội thoại])
+    E --> R([Trả lời văn bản])
+    F --> R
+      </pre>
+      <figcaption>Chặng <code>L</code> dùng token của chính người dùng và chỉ để hỏi giá — AI service không có quyền ghi.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">3.8</span><h2>Chủ sân</h2></div>
+    <p class="sec-note">Luồng ngắn nhất hiện nay, và cũng là phần còn ít chức năng nhất.</p>
+    <figure class="figure">
+      <pre class="mermaid">
+flowchart TD
+    A([Chủ sân mở ứng dụng]) --> B{"Đã có tài khoản?"}
+    B -- Chưa --> C["POST /api/chu-san/register"]
+    C --> D{"Email đã dùng?"}
+    D -- Rồi --> E["400 EMAIL_EXISTED"]
+    E --> C
+    D -- Chưa --> F["Băm BCrypt, lưu bảng chuSan"]
+    F --> G["POST /api/chu-san/login"]
+    B -- Rồi --> G
+    G --> H{"Mật khẩu khớp?"}
+    H -- Không --> I["401 Sai email hoặc mật khẩu"]
+    I --> G
+    H -- Có --> J["Trả token"]
+    J --> K["POST /api/fcm/save-token"]
+    K --> L([Chờ thông báo đơn mới])
+    L --> M["Có đơn đặt vào sân của mình"]
+    M --> N["Nhận thông báo đẩy"]
+    N --> O([Xác nhận đơn ngoài hệ thống])
+      </pre>
+      <figcaption>Bước <code>O</code> hiện làm thủ công: chủ sân liên hệ khách trực tiếp, hệ thống chưa có màn hình duyệt đơn.</figcaption>
+    </figure>
+    <div class="callout risk">
+      <strong>Khoảng trống đã biết</strong>
+      <p>Chủ sân chưa có màn hình xem và duyệt đơn trong hệ thống. Ngoài ra <code>/api/fcm/**</code> đang để mở, nghĩa là có thể ghi đè FCM token của chủ sân khác.</p>
+    </div>
+  </section>
+
+  <footer>Các nhánh vẽ theo mã nguồn đang chạy, không phải theo thiết kế dự kiến · 28/10/2026</footer>
+</div>
+<style>
+  /* Chi ap dung cho ban tai ve: canh in ra PDF bang Ctrl+P */
+  @media print {
+    body { background: #fff; color: #000; }
+    .figure, .tablebox, .callout, .toc, .actors { break-inside: avoid; page-break-inside: avoid; }
+    section { break-inside: avoid-page; }
+    nav.docnav { display: none; }
+  }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>
+  // Trinh duyet thuong khong co san mermaid nhu trinh xem artifact, phai tu nap.
+  // Chon theme theo cai dat sang/toi cua he dieu hanh.
+  (function () {
+    var toi = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: toi ? 'dark' : 'default',
+      securityLevel: 'loose',
+      flowchart: { useMaxWidth: false, htmlLabels: true },
+      er: { useMaxWidth: false },
+      sequence: { useMaxWidth: false }
+    });
+  })();
+</script>
+</body>
+</html>

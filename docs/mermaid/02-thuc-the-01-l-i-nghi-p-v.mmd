@@ -1,0 +1,104 @@
+erDiagram
+    users ||--o{ booking : "đặt"
+    users ||--o{ danhGia : "viết"
+    users ||--o{ notifications : "nhận"
+    chuSan ||--o{ san : "sở hữu"
+    chuSan ||--o{ ChuSanFcmToken : "thiết bị"
+    chuSan ||--o{ chu_san_notifications : "nhận"
+    san ||--o{ sanField : "gồm"
+    field ||--o{ sanField : "loại"
+    sanField ||--o{ timeSlot : "bảng giá"
+    san ||--o{ booking : "được đặt"
+    san ||--o{ danhGia : "nhận"
+    booking ||--o{ booking_detail : "khung giờ"
+    booking ||--o| payment_transaction : "giao dịch"
+    booking ||--o| booking_idempotency : "khoá chống trùng"
+
+    users {
+        bigint id PK
+        nvarchar email UK
+        nvarchar matKhau "BCrypt 60 ký tự"
+        nvarchar fullName
+        nvarchar phone
+        nvarchar avtUser
+        varchar fcm_token
+    }
+    chuSan {
+        bigint id PK
+        nvarchar email UK
+        nvarchar matKhau "BCrypt"
+        nvarchar fullName
+        nvarchar phone
+        nvarchar diaChi
+        datetime ngayTao
+    }
+    san {
+        bigint id PK
+        nvarchar nameSan
+        nvarchar diaChi
+        nvarchar gioMoCua
+        nvarchar tienIch
+        nvarchar rating "cũ, cố định"
+        varchar images
+        decimal latitude "mới"
+        decimal longitude "mới"
+        bigint chu_san_id
+        int status
+    }
+    field {
+        bigint fieldId PK
+        nvarchar FieldName "A1-A4, V1-V4"
+    }
+    sanField {
+        bigint sanFieldId PK
+        bigint sanId
+        bigint fieldId
+    }
+    timeSlot {
+        bigint timeSlotId PK
+        bigint sanFieldId FK
+        nvarchar timeRange "HH:mm-HH:mm"
+        numeric price
+    }
+    booking {
+        bigint id PK
+        bigint user_id
+        bigint club_id
+        date booking_date
+        int total_hour
+        int total_price "server tính lại"
+        nvarchar payment_method
+    }
+    booking_detail {
+        bigint id PK
+        bigint booking_id FK
+        nvarchar field_id
+        time time_start
+        time time_end
+        int price
+        int trang_thai_check_in
+    }
+    booking_idempotency {
+        nvarchar idempotency_key PK
+        bigint booking_id
+        bigint user_id
+    }
+    payment_transaction {
+        bigint id PK
+        nvarchar momo_order_id UK
+        nvarchar momo_request_id
+        bigint booking_id
+        bigint amount
+        nvarchar status
+        int result_code
+        nvarchar pay_url
+    }
+    danhGia {
+        bigint id PK
+        bigint san_id FK
+        bigint user_id FK
+        int soSao "1-5"
+        nvarchar binhLuan
+        datetime created_at
+    }
+

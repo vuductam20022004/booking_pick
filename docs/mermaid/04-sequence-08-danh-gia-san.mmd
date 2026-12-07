@@ -1,0 +1,34 @@
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Chọn số sao và viết bình luận
+    App->>BE: POST /api/reviews
+    BE->>BE: Lấy userId từ JWT
+    BE->>BE: Kiểm soSao trong 1 đến 5
+    alt Ngoài khoảng
+        BE-->>App: 400 soSao phải từ 1 đến 5
+    else Hợp lệ
+        BE->>DB: Người này từng đặt sân đó chưa
+        alt Chưa từng đặt
+            DB-->>BE: Không có đơn
+            BE-->>App: 403 Chỉ người đã từng đặt mới đánh giá được
+        else Đã từng đặt
+            BE->>DB: Tìm đánh giá cũ của cặp sân và người
+            alt Đã có
+                BE->>DB: UPDATE đánh giá cũ
+            else Chưa có
+                BE->>DB: INSERT đánh giá mới
+            end
+            BE-->>App: Đã lưu đánh giá
+            App->>BE: GET /api/sans
+            BE->>DB: AVG soSao gom theo sân
+            DB-->>BE: Điểm trung bình và số lượt
+            BE-->>App: Danh sách kèm điểm mới
+            App-->>U: Sao cập nhật ngay
+        end
+    end
+

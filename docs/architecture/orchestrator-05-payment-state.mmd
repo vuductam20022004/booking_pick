@@ -1,0 +1,7 @@
+stateDiagram-v2
+    [*] --> PENDING: MoMo create thành công và lưu transaction
+    PENDING --> PAID: IPN resultCode 0 hoặc query isPaid
+    PENDING --> FAILED: IPN khác 0 hoặc query không paid/pending
+    PENDING --> PENDING: Query lỗi mạng hoặc resultCode 1000
+    PAID --> [*]: Kết quả đã chốt
+    FAILED --> [*]: Kết quả đã chốt

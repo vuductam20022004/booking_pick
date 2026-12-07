@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sequence đặt sân Pickleball</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: tài liệu một cột, mỗi luồng một mục đánh số, sơ đồ tuần tự trong khung tràn ngang. */
+  :root {
+    --bg: #f6f7f6; --surface: #ffffff; --ink: #15201d; --ink-soft: #5a6b66;
+    --line: #dde4e1; --accent: #00897b; --accent-soft: #e0f0ed;
+    --good: #2e7d32; --warn: #b26a00; --crit: #b3261e;
+    --font-display: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #101715; --surface: #182220; --ink: #e8efec; --ink-soft: #9aaaa5;
+    --line: #2b3734; --accent: #4db6ac; --accent-soft: #1d2f2c;
+    --good: #81c784; --warn: #e0a33a; --crit: #e57373; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #101715; --surface: #182220; --ink: #e8efec; --ink-soft: #9aaaa5;
+    --line: #2b3734; --accent: #4db6ac; --accent-soft: #1d2f2c;
+    --good: #81c784; --warn: #e0a33a; --crit: #e57373; color-scheme: dark; }
+
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.65; }
+  .wrap { max-width: 980px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 40px 64px; }
+  h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(26px, 4.6vw, 36px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  h2 { font-size: clamp(19px, 3.2vw, 24px); font-weight: 800; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  .masthead { display: flex; flex-direction: column; gap: 12px; padding-bottom: 24px; border-bottom: 2px solid var(--accent); }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .lede { color: var(--ink-soft); max-width: 64ch; }
+  section { margin-top: 48px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .sec-num { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent); }
+  .sec-note { color: var(--ink-soft); max-width: 70ch; margin-bottom: 18px; }
+  .figure { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px; overflow-x: auto; }
+  .figure pre.mermaid { margin: 0; min-width: 560px; }
+  figcaption { font-size: 12.5px; color: var(--ink-soft); margin-top: 10px; }
+  code { font-family: var(--font-mono); font-size: 0.92em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+  .callout { border-left: 3px solid var(--accent); background: var(--surface); padding: 14px 16px; border-radius: 0 8px 8px 0; display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
+  .callout.risk { border-left-color: var(--crit); }
+  .callout strong { font-family: var(--font-display); }
+  .callout p { color: var(--ink-soft); font-size: 13.5px; }
+  .toc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-top: 22px; }
+  .toc ol { margin: 0; padding-left: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 20px; font-size: 13.5px; }
+  .actors { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; font-size: 13.5px; color: var(--ink-soft); }
+  nav.docnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  nav.docnav span { font-size: 12px; font-family: var(--font-mono); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); color: var(--ink-soft); }
+  nav.docnav span.here { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 12.5px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <span class="eyebrow">Tài liệu phân tích · 04 / 04</span>
+    <h1>Sơ đồ tuần tự</h1>
+    <p class="lede">Chín luồng tương tác, từ đăng nhập tới thanh toán và trợ lý AI. Tên thông điệp là endpoint thật; các nhánh rẽ vẽ bằng khối <code>alt</code> đúng như mã xử lý.</p>
+    <nav class="docnav">
+      <span>01 Use case</span>
+      <span>02 Thực thể</span>
+      <span>03 Activity</span>
+      <span class="here">04 Sequence</span>
+    </nav>
+    <div class="toc">
+      <ol>
+        <li>Đăng ký tài khoản</li>
+        <li>Đăng nhập</li>
+        <li>Xem danh sách sân và sân gần tôi</li>
+        <li>Xem bảng giá và khung giờ trống</li>
+        <li>Hỏi giá và đặt sân</li>
+        <li>Thanh toán MoMo</li>
+        <li>Xem lịch sử đặt sân</li>
+        <li>Đánh giá sân</li>
+        <li>Trợ lý AI đề xuất đơn</li>
+      </ol>
+    </div>
+  </header>
+
+  <div class="actors" style="margin-top:40px">
+    <strong style="color:var(--ink);font-family:var(--font-display)">Thành phần tham gia</strong><br>
+    <code>App</code> ứng dụng Flutter · <code>BE</code> backend Spring Boot cổng 8080 · <code>DB</code> SQL Server ·
+    <code>AI</code> AI service FastAPI cổng 8000 · <code>Qdrant</code> vector store cổng 6333 ·
+    <code>LLM</code> Qwen qua OpenRouter · <code>MoMo</code> cổng thanh toán · <code>FCM</code> Firebase Cloud Messaging
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">4.1</span><h2>Đăng ký tài khoản</h2></div>
+    <figure class="figure">
+      <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor U as Khách
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Nhập họ tên, email, SĐT, mật khẩu
+    App->>BE: POST /api/user/register
+    BE->>DB: Tìm theo email
+    DB-->>BE: Kết quả
+    alt Email đã tồn tại
+        BE-->>App: 400 EMAIL_EXISTED
+        App-->>U: Báo email đã dùng
+    else Email chưa dùng
+        BE->>DB: Tìm theo số điện thoại
+        DB-->>BE: Kết quả
+        alt SĐT đã tồn tại
+            BE-->>App: 400 PHONE_EXISTED
+        else Hợp lệ
+            BE->>BE: Băm mật khẩu BCrypt
+            BE->>DB: INSERT users
+            DB-->>BE: id mới
+            BE-->>App: 200 Tạo tài khoản thành công
+            App-->>U: Chuyển sang màn hình đăng nhập
+        end
+    end
+      </pre>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">4.2</span><h2>Đăng nhập</h2></div>
+    <figure class="figure">
+      <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Nhập email và mật khẩu
+    App->>BE: POST /api/auth/login
+    BE->>DB: SELECT users WHERE email
+    DB-->>BE: Bản ghi hoặc rỗng
+    alt Không thấy hoặc mật khẩu sai
+        BE-->>App: 401 code 1003 Sai email hoặc mật khẩu
+        App-->>U: Báo lỗi chung, không nói sai ở đâu
+    else Khớp băm BCrypt
+        BE->>BE: Sinh JWT
+        BE-->>App: token
+        App->>App: Lưu vào TokenStorage
+        App->>BE: GET /api/users/profile
+        BE-->>App: Hồ sơ người dùng
+        App->>BE: PUT /api/users/{id}/fcm-token
+        App-->>U: Vào màn hình chính
+    end
+      </pre>
+      <figcaption>Thông báo lỗi cố tình chung chung để không tiết lộ email nào đã đăng ký.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">4.3</span><h2>Xem danh sách sân và sân gần tôi</h2></div>
+    <figure class="figure">
+      <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant OS as Hệ điều hành
+    participant BE
+    participant DB
+
+    App->>BE: GET /api/sans
+    BE->>DB: Lọc sân có tên, kèm điểm đánh giá
+    DB-->>BE: 24 sân
+    BE-->>App: Danh sách thứ tự mặc định
+    App-->>U: Hiển thị
+
+    U->>App: Bấm Gần tôi
+    App->>OS: Kiểm dịch vụ vị trí và quyền
+    alt Chưa có quyền
+        OS-->>U: Hộp thoại xin quyền
+        U-->>OS: Chọn đồng ý hoặc từ chối
+    end
+    OS-->>App: Kết quả quyền
+    alt Không lấy được vị trí
+        App-->>U: Dải nhắc kèm nút Thử lại và Cài đặt
+        Note over App: Danh sách cũ vẫn hiển thị
+    else Lấy được toạ độ
+        App->>BE: GET /api/sans kèm lat, lng
+        BE->>DB: Haversine, sắp xếp gần trước
+        DB-->>BE: Sân kèm khoangCachKm
+        BE-->>App: Danh sách đã sắp
+        App-->>U: Hiện khoảng cách trên từng thẻ
+    end
+      </pre>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">4.4</span><h2>Xem bảng giá và khung giờ trống</h2></div>
+    <figure class="figure">
+      <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Mở chi tiết một sân
+    App->>BE: GET /api/fields/{clubId}/prices
+    BE->>DB: JOIN timeSlot, sanField, field
+    DB-->>BE: Giá từng sân con theo khung
+    BE-->>App: Bảng giá
+    App->>BE: GET /api/bookings/booked-fields?clubId
+    BE->>DB: Khung giờ đã có người đặt
+    DB-->>BE: Danh sách slot
+    BE-->>App: Slot đã đặt
+    App->>BE: GET /api/reviews/{sanId}
+    BE->>DB: JOIN danhGia với users
+    DB-->>BE: Danh sách đánh giá
+    BE-->>App: Đánh giá kèm tên người viết
+    App-->>U: Lưới chọn giờ, slot đã đặt bị khoá
+      </pre>
+      <figcaption>Ba lời gọi độc lập, app ghép lại thành lưới chọn giờ.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">4.5</span><h2>Hỏi giá và đặt sân</h2></div>
+    <figure class="figure">
+      <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Chọn các khung 30 phút
+    App->>BE: POST /api/bookings/quote
+    BE->>DB: Đọc bảng giá của sân
+    alt Sân chưa có bảng giá
+        BE-->>App: 400 PRICE_NOT_CONFIGURED
+        App-->>U: Báo chưa đặt được sân này
+    else Có bảng giá
+        DB-->>BE: Giá từng khung
+        BE-->>App: totalPrice và chi tiết từng slot
+        App-->>U: Hiện tổng tiền để xác nhận
+        U->>App: Xác nhận đặt
+        App->>App: Sinh Idempotency-Key
+        App->>BE: POST /api/bookings kèm khoá
+        BE->>BE: Lấy userId từ JWT
+        BE->>DB: Tra khoá chống trùng
+        alt Khoá đã dùng
+            DB-->>BE: booking_id cũ
+            BE-->>App: Trả lại đúng đơn cũ
+        else Khoá mới
+            BE->>BE: Tính lại giá qua PricingService
+            BE->>DB: INSERT booking và booking_detail
+            DB-->>BE: id đơn
+            BE->>DB: Lưu Idempotency-Key
+            BE--)BE: Phát BookingCreatedEvent
+            BE-->>App: Đơn đã tạo
+        end
+        App-->>U: Đặt sân thành công
+    end
+      </pre>
+      <figcaption>Mũi tên nét đứt hở <code>--)</code> là lời gọi bất đồng bộ: gửi thông báo không chặn việc trả kết quả.</figcaption>
+    </figure>
+    <div class="callout">
+      <strong>Vì sao server tính lại giá</strong>
+      <p>Trước đây <code>total_price</code> lấy thẳng từ body nên client sửa một con số trong JSON là đặt được sân giá 0đ. Nay <code>createBooking</code> gọi cùng <code>PricingService</code> mà <code>/quote</code> dùng, và bỏ qua số tiền client gửi.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">4.6</span><h2>Thanh toán MoMo</h2></div>
+    <figure class="figure">
+      <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+    participant MoMo
+
+    App->>BE: POST /api/payment/create-momo
+    BE->>BE: Tách bookingId từ mã đơn
+    BE->>DB: Đọc booking
+    alt Đơn không thuộc người gọi
+        BE-->>App: 403
+    else Đúng chủ đơn
+        DB-->>BE: total_price của đơn
+        BE->>BE: Ký HMAC bằng secret key
+        BE->>MoMo: Tạo giao dịch
+        alt MoMo không phản hồi
+            MoMo-->>BE: Lỗi mạng
+            BE-->>App: 502 PAYMENT_GATEWAY_UNAVAILABLE
+            Note over BE: Không lưu giao dịch treo
+        else MoMo nhận
+            MoMo-->>BE: payUrl, deeplink, qrCodeUrl
+            BE->>DB: INSERT payment_transaction PENDING
+            BE-->>App: Thông tin thanh toán
+            App-->>U: Hiện mã QR
+            U->>MoMo: Quét mã và trả tiền
+            MoMo->>BE: POST /api/payment/momo-ipn
+            BE->>BE: Kiểm chữ ký HMAC
+            alt Chữ ký sai
+                BE-->>MoMo: 204 nhưng bỏ qua dữ liệu
+            else Chữ ký đúng
+                BE->>DB: Cập nhật trạng thái PAID
+                BE--)BE: Phát PaymentSucceededEvent
+                BE-->>MoMo: 204
+            end
+            loop Mỗi 3 giây cho tới khi chốt
+                App->>BE: GET /api/payment/check-status
+                BE->>DB: Đọc trạng thái
+                alt Chưa chốt
+                    BE->>MoMo: Hỏi trực tiếp
+                    MoMo-->>BE: Trạng thái hiện tại
+                end
+                BE-->>App: isPaid
+            end
+            App-->>U: Báo thanh toán thành công
+        end
+    end
+      </pre>
+      <figcaption>Hai đường chạy song song: IPN từ MoMo và vòng hỏi của app. IPN là nguồn sự thật.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">4.7</span><h2>Xem lịch sử đặt sân</h2></div>
+    <figure class="figure">
+      <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Mở tab Lịch sử
+    App->>BE: GET /api/users/profile
+    BE-->>App: Hồ sơ hoặc 401
+    alt Token hết hạn
+        App-->>U: Mời đăng nhập lại
+    else Còn hiệu lực
+        App->>BE: GET /api/bookings/booked-user
+        BE->>BE: Lấy userId từ JWT
+        BE->>DB: JOIN booking, booking_detail, san, chuSan, users
+        Note over DB: ORDER BY booking_date DESC, time_start
+        DB-->>BE: Các dòng lịch sử đã sắp
+        BE-->>App: Danh sách
+        App-->>U: Mới nhất lên đầu
+    end
+      </pre>
+      <figcaption>Trước đây endpoint nhận <code>userId</code> từ đường dẫn nên đổi số là xem được lịch sử người khác; nay lấy từ JWT.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">4.8</span><h2>Đánh giá sân</h2></div>
+    <figure class="figure">
+      <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Chọn số sao và viết bình luận
+    App->>BE: POST /api/reviews
+    BE->>BE: Lấy userId từ JWT
+    BE->>BE: Kiểm soSao trong 1 đến 5
+    alt Ngoài khoảng
+        BE-->>App: 400 soSao phải từ 1 đến 5
+    else Hợp lệ
+        BE->>DB: Người này từng đặt sân đó chưa
+        alt Chưa từng đặt
+            DB-->>BE: Không có đơn
+            BE-->>App: 403 Chỉ người đã từng đặt mới đánh giá được
+        else Đã từng đặt
+            BE->>DB: Tìm đánh giá cũ của cặp sân và người
+            alt Đã có
+                BE->>DB: UPDATE đánh giá cũ
+            else Chưa có
+                BE->>DB: INSERT đánh giá mới
+            end
+            BE-->>App: Đã lưu đánh giá
+            App->>BE: GET /api/sans
+            BE->>DB: AVG soSao gom theo sân
+            DB-->>BE: Điểm trung bình và số lượt
+            BE-->>App: Danh sách kèm điểm mới
+            App-->>U: Sao cập nhật ngay
+        end
+    end
+      </pre>
+      <figcaption>Điểm trung bình tính lúc đọc, một truy vấn gom cho cả danh sách thay vì hỏi từng sân.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">4.9</span><h2>Trợ lý AI đề xuất đơn</h2></div>
+    <figure class="figure">
+      <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant AI
+    participant LLM
+    participant Qdrant
+    participant BE
+    participant DB
+
+    U->>App: "đặt sân Cầu Giấy tối mai 2 tiếng"
+    App->>AI: POST /chat kèm JWT và lịch sử
+    AI->>LLM: Phân loại câu hỏi
+    LLM-->>AI: intent booking
+    AI->>LLM: Trích sân, ngày, giờ, thời lượng
+    LLM-->>AI: Các trường đã trích
+    alt Thiếu thông tin
+        AI-->>App: Câu hỏi lại phần còn thiếu
+        App-->>U: Hiển thị câu hỏi
+    else Đủ thông tin
+        AI->>Qdrant: Tìm sân theo ngữ nghĩa
+        Qdrant-->>AI: Hồ sơ sân khớp nhất
+        AI->>BE: GET /api/bookings/booked-fields
+        BE-->>AI: Khung giờ đã đặt
+        AI->>BE: POST /api/bookings/quote kèm JWT người dùng
+        BE->>DB: Đọc bảng giá
+        DB-->>BE: Giá từng khung
+        BE-->>AI: Tổng tiền
+        AI-->>App: proposal gồm sân, giờ, giá
+        App-->>U: Thẻ xác nhận
+        U->>App: Bấm xác nhận
+        App->>BE: POST /api/bookings kèm Idempotency-Key
+        BE-->>App: Đơn đã tạo
+        App-->>U: Đặt sân thành công
+    end
+      </pre>
+      <figcaption>AI service không có mũi tên nào tới <code>POST /api/bookings</code> — việc tạo đơn luôn do app thực hiện sau khi người dùng xác nhận.</figcaption>
+    </figure>
+    <div class="callout">
+      <strong>Ràng buộc kiến trúc</strong>
+      <p>AI service dùng JWT của chính người dùng và chỉ để hỏi giá. Nhờ vậy cả hệ thống chỉ có đúng một đường tạo đơn, và không câu chat nào tự đặt được sân — kể cả khi mô hình bị dụ.</p>
+    </div>
+  </section>
+
+  <footer>Thông điệp và nhánh rẽ đối chiếu với mã nguồn backend và AI service · 28/10/2026</footer>
+</div>
+<style>
+  /* Chi ap dung cho ban tai ve: canh in ra PDF bang Ctrl+P */
+  @media print {
+    body { background: #fff; color: #000; }
+    .figure, .tablebox, .callout, .toc, .actors { break-inside: avoid; page-break-inside: avoid; }
+    section { break-inside: avoid-page; }
+    nav.docnav { display: none; }
+  }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>
+  // Trinh duyet thuong khong co san mermaid nhu trinh xem artifact, phai tu nap.
+  // Chon theme theo cai dat sang/toi cua he dieu hanh.
+  (function () {
+    var toi = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: toi ? 'dark' : 'default',
+      securityLevel: 'loose',
+      flowchart: { useMaxWidth: false, htmlLabels: true },
+      er: { useMaxWidth: false },
+      sequence: { useMaxWidth: false }
+    });
+  })();
+</script>
+</body>
+</html>

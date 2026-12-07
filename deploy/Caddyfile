@@ -1,0 +1,5 @@
+sportgo-api.ddnsfree.com {
+    reverse_proxy frontend:80 {
+        flush_interval -1
+    }
+}

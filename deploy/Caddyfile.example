@@ -1,0 +1,4 @@
+# Thay datsan.yourdomain.com bằng domain thật đã trỏ A record về 32.237.76.176
+datsan.yourdomain.com {
+    reverse_proxy frontend:80
+}

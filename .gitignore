@@ -1,0 +1,33 @@
+# Secrets & credentials
+*.env
+.env.*
+!.env.example
+!.env.be.example
+*service-account*.json
+*serviceAccountKey*.json
+*.pem
+*.bak
+
+# Build & tool caches
+target/
+build/
+.dart_tool/
+.venv/
+venv/
+.fastembed_cache/
+.pytest_cache/
+__pycache__/
+*.pyc
+Pub/
+.harness/
+artifacts/
+booking_pick_release/
+.tmp-deploy*/
+
+# OS & IDE
+.idea/
+*.iml
+*.log
+desktop.ini
+.agents/
+.codex/

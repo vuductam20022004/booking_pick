@@ -1,0 +1,746 @@
+%%%% 01-usecase-01-tac-nhan.mmd
+flowchart LR
+    Khach(("Khách"))
+    User(("Người dùng"))
+    Owner(("Chủ sân"))
+    AI(("Trợ lý AI"))
+    MoMo(("Cổng MoMo"))
+
+    subgraph HT["HỆ THỐNG ĐẶT SÂN PICKLEBALL"]
+        direction TB
+
+        subgraph G1["Tra cứu"]
+            UC1["Xem danh sách sân"]
+            UC2["Tìm sân gần tôi"]
+            UC3["Xem bảng giá theo khung giờ"]
+            UC4["Xem khung giờ đã đặt"]
+            UC5["Xem đánh giá sân"]
+        end
+
+        subgraph G2["Tài khoản"]
+            UC6["Đăng ký"]
+            UC7["Đăng nhập"]
+            UC8["Đăng xuất"]
+            UC9["Xem hồ sơ"]
+            UC10["Đăng ký thiết bị nhận thông báo"]
+        end
+
+        subgraph G3["Đặt sân"]
+            UC11["Hỏi giá trước khi đặt"]
+            UC12["Đặt sân"]
+            UC13["Xem lịch sử đặt sân"]
+        end
+
+        subgraph G4["Thanh toán"]
+            UC14["Tạo giao dịch MoMo"]
+            UC15["Tra trạng thái thanh toán"]
+            UC16["Nhận kết quả từ MoMo"]
+        end
+
+        subgraph G5["Đánh giá"]
+            UC17["Đánh giá sân đã đặt"]
+        end
+
+        subgraph G6["Thông báo"]
+            UC18["Xem thông báo"]
+            UC19["Đánh dấu đã đọc"]
+        end
+
+        subgraph G7["Trợ lý"]
+            UC20["Hỏi đáp về sân"]
+            UC21["Nhờ trợ lý tư vấn sân"]
+            UC22["Nhờ trợ lý đề xuất đơn"]
+        end
+
+        subgraph G8["Chủ sân"]
+            UC23["Đăng ký chủ sân"]
+            UC24["Đăng nhập chủ sân"]
+            UC25["Xem thông tin chủ sân"]
+            UC26["Nhận thông báo đơn mới"]
+        end
+    end
+
+    Khach --- UC1
+    Khach --- UC2
+    Khach --- UC3
+    Khach --- UC4
+    Khach --- UC5
+    Khach --- UC6
+    Khach --- UC7
+
+    User --- UC8
+    User --- UC9
+    User --- UC10
+    User --- UC11
+    User --- UC12
+    User --- UC13
+    User --- UC14
+    User --- UC15
+    User --- UC17
+    User --- UC18
+    User --- UC19
+    User --- UC20
+    User --- UC21
+    User --- UC22
+
+    Owner --- UC23
+    Owner --- UC24
+    Owner --- UC25
+    Owner --- UC26
+
+    AI --- UC11
+    MoMo --- UC16
+
+
+
+%%%% 02-thuc-the-01-l-i-nghi-p-v.mmd
+erDiagram
+    users ||--o{ booking : "đặt"
+    users ||--o{ danhGia : "viết"
+    users ||--o{ notifications : "nhận"
+    chuSan ||--o{ san : "sở hữu"
+    chuSan ||--o{ ChuSanFcmToken : "thiết bị"
+    chuSan ||--o{ chu_san_notifications : "nhận"
+    san ||--o{ sanField : "gồm"
+    field ||--o{ sanField : "loại"
+    sanField ||--o{ timeSlot : "bảng giá"
+    san ||--o{ booking : "được đặt"
+    san ||--o{ danhGia : "nhận"
+    booking ||--o{ booking_detail : "khung giờ"
+    booking ||--o| payment_transaction : "giao dịch"
+    booking ||--o| booking_idempotency : "khoá chống trùng"
+
+    users {
+        bigint id PK
+        nvarchar email UK
+        nvarchar matKhau "BCrypt 60 ký tự"
+        nvarchar fullName
+        nvarchar phone
+        nvarchar avtUser
+        varchar fcm_token
+    }
+    chuSan {
+        bigint id PK
+        nvarchar email UK
+        nvarchar matKhau "BCrypt"
+        nvarchar fullName
+        nvarchar phone
+        nvarchar diaChi
+        datetime ngayTao
+    }
+    san {
+        bigint id PK
+        nvarchar nameSan
+        nvarchar diaChi
+        nvarchar gioMoCua
+        nvarchar tienIch
+        nvarchar rating "cũ, cố định"
+        varchar images
+        decimal latitude "mới"
+        decimal longitude "mới"
+        bigint chu_san_id
+        int status
+    }
+    field {
+        bigint fieldId PK
+        nvarchar FieldName "A1-A4, V1-V4"
+    }
+    sanField {
+        bigint sanFieldId PK
+        bigint sanId
+        bigint fieldId
+    }
+    timeSlot {
+        bigint timeSlotId PK
+        bigint sanFieldId FK
+        nvarchar timeRange "HH:mm-HH:mm"
+        numeric price
+    }
+    booking {
+        bigint id PK
+        bigint user_id
+        bigint club_id
+        date booking_date
+        int total_hour
+        int total_price "server tính lại"
+        nvarchar payment_method
+    }
+    booking_detail {
+        bigint id PK
+        bigint booking_id FK
+        nvarchar field_id
+        time time_start
+        time time_end
+        int price
+        int trang_thai_check_in
+    }
+    booking_idempotency {
+        nvarchar idempotency_key PK
+        bigint booking_id
+        bigint user_id
+    }
+    payment_transaction {
+        bigint id PK
+        nvarchar momo_order_id UK
+        nvarchar momo_request_id
+        bigint booking_id
+        bigint amount
+        nvarchar status
+        int result_code
+        nvarchar pay_url
+    }
+    danhGia {
+        bigint id PK
+        bigint san_id FK
+        bigint user_id FK
+        int soSao "1-5"
+        nvarchar binhLuan
+        datetime created_at
+    }
+
+
+
+%%%% 02-thuc-the-02-b-ng-ph-tr.mmd
+erDiagram
+    notifications {
+        bigint id PK
+        bigint user_id
+        nvarchar title
+        nvarchar message
+        bigint related_id "trỏ tới booking"
+        bit is_read
+        datetime created_at
+    }
+    chu_san_notifications {
+        bigint id PK
+        bigint chu_san_id
+        nvarchar title
+        nvarchar message
+        bit is_read
+    }
+    ChuSanFcmToken {
+        bigint id PK
+        bigint chu_san_id
+        varchar fcm_token
+    }
+    kieuSan {
+        bigint id PK
+        nvarchar ten "chưa dùng"
+    }
+    lichSuDatSan {
+        bigint id PK
+        nvarchar ghiChu "chưa dùng"
+    }
+
+
+
+%%%% 03-activity-01-dang-ky-v-dang-nhap.mmd
+flowchart TD
+    A([Mở app]) --> B["Màn hình chờ đọc token đã lưu"]
+    B --> C{"Có token hợp lệ?"}
+    C -- Có --> Z([Vào màn hình chính])
+    C -- Không --> D[Màn hình đăng nhập]
+    D --> E{"Đã có tài khoản?"}
+    E -- Chưa --> F[Nhập họ tên, email, SĐT, mật khẩu]
+    F --> G{"Email hoặc SĐT đã tồn tại?"}
+    G -- Có --> H["Báo lỗi EMAIL_EXISTED<br/>hoặc PHONE_EXISTED"]
+    H --> F
+    G -- Chưa --> I["Băm mật khẩu BCrypt<br/>Lưu bảng users"]
+    I --> D
+    E -- Rồi --> J[Nhập email và mật khẩu]
+    J --> K{"Email tồn tại?"}
+    K -- Không --> L["Trả 401 Sai email hoặc mật khẩu"]
+    K -- Có --> M{"Mật khẩu khớp băm?"}
+    M -- Không --> L
+    L --> J
+    M -- Có --> N["Sinh JWT, trả về app"]
+    N --> O["Lưu token vào TokenStorage"]
+    O --> P["Gửi FCM token của thiết bị"]
+    P --> Z
+
+
+
+%%%% 03-activity-02-t-m-san.mmd
+flowchart TD
+    A([Mở danh sách sân]) --> B["GET /api/sans<br/>Thứ tự mặc định"]
+    B --> C{"Người dùng bấm Gần tôi?"}
+    C -- Không --> Z([Hiển thị danh sách])
+    C -- Có --> D{"Dịch vụ vị trí bật?"}
+    D -- Không --> E["Nhắc bật GPS<br/>Nút mở Cài đặt"]
+    D -- Có --> F{"Đã có quyền?"}
+    F -- Chưa --> G[Hiện hộp thoại xin quyền]
+    G --> H{"Người dùng chọn gì?"}
+    H -- Từ chối --> I["Nhắc chưa cho phép<br/>Nút Thử lại"]
+    H -- Từ chối vĩnh viễn --> J["Nhắc mở Cài đặt ứng dụng"]
+    H -- Đồng ý --> K[Lấy toạ độ, chờ tối đa 10 giây]
+    F -- Rồi --> K
+    K --> L{"Lấy được trong 10 giây?"}
+    L -- Không --> M["Nhắc chưa lấy được vị trí<br/>Nút Thử lại"]
+    L -- Có --> N["GET /api/sans kèm lat, lng"]
+    N --> O["Tính Haversine trong SQL<br/>Sắp xếp gần trước"]
+    O --> P{"Có truyền bán kính?"}
+    P -- Có --> Q["Loại sân chưa có toạ độ"]
+    P -- Không --> R["Giữ sân chưa có toạ độ<br/>Xếp cuối danh sách"]
+    Q --> Z
+    R --> Z
+    E --> Z
+    I --> Z
+    J --> Z
+    M --> Z
+
+
+
+%%%% 03-activity-03-d-t-san.mmd
+flowchart TD
+    A([Chọn sân]) --> B["GET bảng giá và khung giờ đã đặt"]
+    B --> C[Chọn ngày và các khung 30 phút]
+    C --> D["POST /api/bookings/quote"]
+    D --> E{"Sân có bảng giá cho khung này?"}
+    E -- Không --> F["400 PRICE_NOT_CONFIGURED<br/>Không cho đặt"]
+    F --> C
+    E -- Có --> G["Hiện tổng tiền server tính"]
+    G --> H[Chọn phương thức thanh toán]
+    H --> I["Sinh Idempotency-Key<br/>POST /api/bookings"]
+    I --> J{"Hợp lệ?"}
+    J -- "Thiếu trường" --> K["400 kèm tên trường thiếu"]
+    K --> C
+    J -- "Chưa đăng nhập" --> L["401"]
+    J -- Hợp lệ --> M{"Khoá này đã dùng?"}
+    M -- Rồi --> N["Trả lại đúng đơn cũ"]
+    M -- Chưa --> O["Lấy userId từ JWT<br/>Tính lại giá qua PricingService"]
+    O --> P["Lưu booking và booking_detail"]
+    P --> Q["Phát sự kiện BookingCreated"]
+    Q --> R{"Thanh toán MoMo?"}
+    N --> S([Hiện đơn đã tạo])
+    R -- Không --> S
+    R -- Có --> T([Sang luồng thanh toán])
+
+
+
+%%%% 03-activity-04-thanh-toan-momo.mmd
+flowchart TD
+    A([Đơn đã tạo]) --> B["POST /api/payment/create-momo"]
+    B --> C{"Đơn thuộc người gọi?"}
+    C -- Không --> D["403"]
+    C -- Có --> E["Đọc total_price của đơn<br/>Bỏ qua số tiền client gửi"]
+    E --> F{"Số tiền trong hạn mức?"}
+    F -- Không --> G["400 PAYMENT_INVALID_AMOUNT"]
+    F -- Có --> H{"Đã có giao dịch cùng orderId?"}
+    H -- Rồi --> I["Trả lại giao dịch cũ"]
+    H -- Chưa --> J["Ký HMAC, gọi API MoMo"]
+    J --> K{"MoMo nhận?"}
+    K -- Không --> L["502 PAYMENT_GATEWAY_UNAVAILABLE<br/>Không lưu giao dịch treo"]
+    K -- Có --> M["Lưu payment_transaction PENDING<br/>Trả qrCodeUrl và deeplink"]
+    I --> N[Hiện mã QR hoặc mở app MoMo]
+    M --> N
+    N --> O[Người dùng trả tiền]
+    O --> P["MoMo gọi POST /momo-ipn"]
+    P --> Q{"Chữ ký HMAC đúng?"}
+    Q -- Không --> R["Bỏ qua dữ liệu<br/>Vẫn trả 204"]
+    Q -- Có --> S["Cập nhật trạng thái<br/>Phát sự kiện PaymentSucceeded"]
+    N --> T["App hỏi check-status mỗi 3 giây"]
+    T --> U{"Đã chốt trạng thái?"}
+    U -- Chưa --> V["Hỏi thẳng MoMo"]
+    V --> T
+    U -- Rồi --> W([Báo kết quả cho người dùng])
+    S --> W
+
+
+
+%%%% 03-activity-05-danh-gia-san.mmd
+flowchart TD
+    A([Mở màn hình đánh giá]) --> B[Chọn số sao và viết bình luận]
+    B --> C["POST /api/reviews"]
+    C --> D{"Có JWT?"}
+    D -- Không --> E["401"]
+    D -- Có --> F{"soSao trong 1 đến 5?"}
+    F -- Không --> G["400 soSao phải từ 1 đến 5"]
+    G --> B
+    F -- Có --> H{"Người này từng đặt sân đó?"}
+    H -- Chưa --> I["403 Chỉ người đã từng đặt<br/>sân này mới đánh giá được"]
+    H -- Rồi --> J{"Đã đánh giá sân này?"}
+    J -- Rồi --> K["Sửa đánh giá cũ"]
+    J -- Chưa --> L["Thêm đánh giá mới"]
+    K --> M["Tính lại điểm trung bình<br/>từ bảng danhGia"]
+    L --> M
+    M --> N([Danh sách sân hiện điểm mới])
+
+
+
+%%%% 03-activity-06-thong-bao.mmd
+flowchart TD
+    A([Đơn được lưu]) --> B["Phát BookingCreatedEvent"]
+    B --> C["BookingNotificationListener nhận"]
+    C --> D["Ghi notifications cho người đặt"]
+    C --> E["Ghi chu_san_notifications cho chủ sân"]
+    E --> F{"Chủ sân có FCM token?"}
+    F -- Không --> G["Chỉ lưu trong CSDL"]
+    F -- Có --> H["Đẩy thông báo qua Firebase"]
+    I([Thanh toán thành công]) --> J["Phát PaymentSucceededEvent"]
+    J --> K["PaymentNotificationListener nhận"]
+    K --> D
+    D --> L["App gọi GET /api/notifications/user/{id}"]
+    L --> M[Hiện danh sách thông báo]
+    M --> N{"Người dùng mở một thông báo?"}
+    N -- Có --> O["PUT /{id}/read"]
+    O --> P([Đánh dấu đã đọc])
+    N -- Không --> P
+
+
+
+%%%% 03-activity-07-tr-ly-ai.mmd
+flowchart TD
+    A([Người dùng gõ câu hỏi]) --> B["POST /chat kèm JWT và lịch sử"]
+    B --> C["Nút router hỏi LLM phân loại"]
+    C --> D{"Loại câu hỏi?"}
+    D -- faq --> E["Tìm trong Qdrant<br/>Trả lời theo tài liệu"]
+    D -- advisory --> F["Tìm sân phù hợp<br/>So sánh và gợi ý"]
+    D -- booking --> G["Trích sân, ngày, giờ, thời lượng"]
+    G --> H{"Đủ thông tin?"}
+    H -- Chưa --> I["Hỏi lại phần còn thiếu"]
+    I --> A
+    H -- Đủ --> J["Tìm sân khớp trong Qdrant"]
+    J --> K["Hỏi khung giờ đã đặt từ backend"]
+    K --> L["POST /quote bằng JWT của người dùng"]
+    L --> M["Dựng proposal: sân, giờ, giá"]
+    M --> N([App vẽ thẻ xác nhận])
+    N --> O{"Người dùng bấm xác nhận?"}
+    O -- Có --> P([Sang luồng đặt sân 3.3])
+    O -- Không --> Q([Kết thúc hội thoại])
+    E --> R([Trả lời văn bản])
+    F --> R
+
+
+
+%%%% 03-activity-08-ch-san.mmd
+flowchart TD
+    A([Chủ sân mở ứng dụng]) --> B{"Đã có tài khoản?"}
+    B -- Chưa --> C["POST /api/chu-san/register"]
+    C --> D{"Email đã dùng?"}
+    D -- Rồi --> E["400 EMAIL_EXISTED"]
+    E --> C
+    D -- Chưa --> F["Băm BCrypt, lưu bảng chuSan"]
+    F --> G["POST /api/chu-san/login"]
+    B -- Rồi --> G
+    G --> H{"Mật khẩu khớp?"}
+    H -- Không --> I["401 Sai email hoặc mật khẩu"]
+    I --> G
+    H -- Có --> J["Trả token"]
+    J --> K["POST /api/fcm/save-token"]
+    K --> L([Chờ thông báo đơn mới])
+    L --> M["Có đơn đặt vào sân của mình"]
+    M --> N["Nhận thông báo đẩy"]
+    N --> O([Xác nhận đơn ngoài hệ thống])
+
+
+
+%%%% 04-sequence-01-dang-ky-t-i-kho-n.mmd
+sequenceDiagram
+    autonumber
+    actor U as Khách
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Nhập họ tên, email, SĐT, mật khẩu
+    App->>BE: POST /api/user/register
+    BE->>DB: Tìm theo email
+    DB-->>BE: Kết quả
+    alt Email đã tồn tại
+        BE-->>App: 400 EMAIL_EXISTED
+        App-->>U: Báo email đã dùng
+    else Email chưa dùng
+        BE->>DB: Tìm theo số điện thoại
+        DB-->>BE: Kết quả
+        alt SĐT đã tồn tại
+            BE-->>App: 400 PHONE_EXISTED
+        else Hợp lệ
+            BE->>BE: Băm mật khẩu BCrypt
+            BE->>DB: INSERT users
+            DB-->>BE: id mới
+            BE-->>App: 200 Tạo tài khoản thành công
+            App-->>U: Chuyển sang màn hình đăng nhập
+        end
+    end
+
+
+
+%%%% 04-sequence-02-dang-nhap.mmd
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Nhập email và mật khẩu
+    App->>BE: POST /api/auth/login
+    BE->>DB: SELECT users WHERE email
+    DB-->>BE: Bản ghi hoặc rỗng
+    alt Không thấy hoặc mật khẩu sai
+        BE-->>App: 401 code 1003 Sai email hoặc mật khẩu
+        App-->>U: Báo lỗi chung, không nói sai ở đâu
+    else Khớp băm BCrypt
+        BE->>BE: Sinh JWT
+        BE-->>App: token
+        App->>App: Lưu vào TokenStorage
+        App->>BE: GET /api/users/profile
+        BE-->>App: Hồ sơ người dùng
+        App->>BE: PUT /api/users/{id}/fcm-token
+        App-->>U: Vào màn hình chính
+    end
+
+
+
+%%%% 04-sequence-03-xem-danh-sach-san-v-san-g-n-toi.mmd
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant OS as Hệ điều hành
+    participant BE
+    participant DB
+
+    App->>BE: GET /api/sans
+    BE->>DB: Lọc sân có tên, kèm điểm đánh giá
+    DB-->>BE: 24 sân
+    BE-->>App: Danh sách thứ tự mặc định
+    App-->>U: Hiển thị
+
+    U->>App: Bấm Gần tôi
+    App->>OS: Kiểm dịch vụ vị trí và quyền
+    alt Chưa có quyền
+        OS-->>U: Hộp thoại xin quyền
+        U-->>OS: Chọn đồng ý hoặc từ chối
+    end
+    OS-->>App: Kết quả quyền
+    alt Không lấy được vị trí
+        App-->>U: Dải nhắc kèm nút Thử lại và Cài đặt
+        Note over App: Danh sách cũ vẫn hiển thị
+    else Lấy được toạ độ
+        App->>BE: GET /api/sans kèm lat, lng
+        BE->>DB: Haversine, sắp xếp gần trước
+        DB-->>BE: Sân kèm khoangCachKm
+        BE-->>App: Danh sách đã sắp
+        App-->>U: Hiện khoảng cách trên từng thẻ
+    end
+
+
+
+%%%% 04-sequence-04-xem-b-ng-gia-v-khung-gi-tr-ng.mmd
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Mở chi tiết một sân
+    App->>BE: GET /api/fields/{clubId}/prices
+    BE->>DB: JOIN timeSlot, sanField, field
+    DB-->>BE: Giá từng sân con theo khung
+    BE-->>App: Bảng giá
+    App->>BE: GET /api/bookings/booked-fields?clubId
+    BE->>DB: Khung giờ đã có người đặt
+    DB-->>BE: Danh sách slot
+    BE-->>App: Slot đã đặt
+    App->>BE: GET /api/reviews/{sanId}
+    BE->>DB: JOIN danhGia với users
+    DB-->>BE: Danh sách đánh giá
+    BE-->>App: Đánh giá kèm tên người viết
+    App-->>U: Lưới chọn giờ, slot đã đặt bị khoá
+
+
+
+%%%% 04-sequence-05-h-i-gia-v-d-t-san.mmd
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Chọn các khung 30 phút
+    App->>BE: POST /api/bookings/quote
+    BE->>DB: Đọc bảng giá của sân
+    alt Sân chưa có bảng giá
+        BE-->>App: 400 PRICE_NOT_CONFIGURED
+        App-->>U: Báo chưa đặt được sân này
+    else Có bảng giá
+        DB-->>BE: Giá từng khung
+        BE-->>App: totalPrice và chi tiết từng slot
+        App-->>U: Hiện tổng tiền để xác nhận
+        U->>App: Xác nhận đặt
+        App->>App: Sinh Idempotency-Key
+        App->>BE: POST /api/bookings kèm khoá
+        BE->>BE: Lấy userId từ JWT
+        BE->>DB: Tra khoá chống trùng
+        alt Khoá đã dùng
+            DB-->>BE: booking_id cũ
+            BE-->>App: Trả lại đúng đơn cũ
+        else Khoá mới
+            BE->>BE: Tính lại giá qua PricingService
+            BE->>DB: INSERT booking và booking_detail
+            DB-->>BE: id đơn
+            BE->>DB: Lưu Idempotency-Key
+            BE--)BE: Phát BookingCreatedEvent
+            BE-->>App: Đơn đã tạo
+        end
+        App-->>U: Đặt sân thành công
+    end
+
+
+
+%%%% 04-sequence-06-thanh-toan-momo.mmd
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+    participant MoMo
+
+    App->>BE: POST /api/payment/create-momo
+    BE->>BE: Tách bookingId từ mã đơn
+    BE->>DB: Đọc booking
+    alt Đơn không thuộc người gọi
+        BE-->>App: 403
+    else Đúng chủ đơn
+        DB-->>BE: total_price của đơn
+        BE->>BE: Ký HMAC bằng secret key
+        BE->>MoMo: Tạo giao dịch
+        alt MoMo không phản hồi
+            MoMo-->>BE: Lỗi mạng
+            BE-->>App: 502 PAYMENT_GATEWAY_UNAVAILABLE
+            Note over BE: Không lưu giao dịch treo
+        else MoMo nhận
+            MoMo-->>BE: payUrl, deeplink, qrCodeUrl
+            BE->>DB: INSERT payment_transaction PENDING
+            BE-->>App: Thông tin thanh toán
+            App-->>U: Hiện mã QR
+            U->>MoMo: Quét mã và trả tiền
+            MoMo->>BE: POST /api/payment/momo-ipn
+            BE->>BE: Kiểm chữ ký HMAC
+            alt Chữ ký sai
+                BE-->>MoMo: 204 nhưng bỏ qua dữ liệu
+            else Chữ ký đúng
+                BE->>DB: Cập nhật trạng thái PAID
+                BE--)BE: Phát PaymentSucceededEvent
+                BE-->>MoMo: 204
+            end
+            loop Mỗi 3 giây cho tới khi chốt
+                App->>BE: GET /api/payment/check-status
+                BE->>DB: Đọc trạng thái
+                alt Chưa chốt
+                    BE->>MoMo: Hỏi trực tiếp
+                    MoMo-->>BE: Trạng thái hiện tại
+                end
+                BE-->>App: isPaid
+            end
+            App-->>U: Báo thanh toán thành công
+        end
+    end
+
+
+
+%%%% 04-sequence-07-xem-l-ch-s-d-t-san.mmd
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Mở tab Lịch sử
+    App->>BE: GET /api/users/profile
+    BE-->>App: Hồ sơ hoặc 401
+    alt Token hết hạn
+        App-->>U: Mời đăng nhập lại
+    else Còn hiệu lực
+        App->>BE: GET /api/bookings/booked-user
+        BE->>BE: Lấy userId từ JWT
+        BE->>DB: JOIN booking, booking_detail, san, chuSan, users
+        Note over DB: ORDER BY booking_date DESC, time_start
+        DB-->>BE: Các dòng lịch sử đã sắp
+        BE-->>App: Danh sách
+        App-->>U: Mới nhất lên đầu
+    end
+
+
+
+%%%% 04-sequence-08-danh-gia-san.mmd
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Chọn số sao và viết bình luận
+    App->>BE: POST /api/reviews
+    BE->>BE: Lấy userId từ JWT
+    BE->>BE: Kiểm soSao trong 1 đến 5
+    alt Ngoài khoảng
+        BE-->>App: 400 soSao phải từ 1 đến 5
+    else Hợp lệ
+        BE->>DB: Người này từng đặt sân đó chưa
+        alt Chưa từng đặt
+            DB-->>BE: Không có đơn
+            BE-->>App: 403 Chỉ người đã từng đặt mới đánh giá được
+        else Đã từng đặt
+            BE->>DB: Tìm đánh giá cũ của cặp sân và người
+            alt Đã có
+                BE->>DB: UPDATE đánh giá cũ
+            else Chưa có
+                BE->>DB: INSERT đánh giá mới
+            end
+            BE-->>App: Đã lưu đánh giá
+            App->>BE: GET /api/sans
+            BE->>DB: AVG soSao gom theo sân
+            DB-->>BE: Điểm trung bình và số lượt
+            BE-->>App: Danh sách kèm điểm mới
+            App-->>U: Sao cập nhật ngay
+        end
+    end
+
+
+
+%%%% 04-sequence-09-tr-ly-ai-de-xu-t-don.mmd
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant AI
+    participant LLM
+    participant Qdrant
+    participant BE
+    participant DB
+
+    U->>App: "đặt sân Cầu Giấy tối mai 2 tiếng"
+    App->>AI: POST /chat kèm JWT và lịch sử
+    AI->>LLM: Phân loại câu hỏi
+    LLM-->>AI: intent booking
+    AI->>LLM: Trích sân, ngày, giờ, thời lượng
+    LLM-->>AI: Các trường đã trích
+    alt Thiếu thông tin
+        AI-->>App: Câu hỏi lại phần còn thiếu
+        App-->>U: Hiển thị câu hỏi
+    else Đủ thông tin
+        AI->>Qdrant: Tìm sân theo ngữ nghĩa
+        Qdrant-->>AI: Hồ sơ sân khớp nhất
+        AI->>BE: GET /api/bookings/booked-fields
+        BE-->>AI: Khung giờ đã đặt
+        AI->>BE: POST /api/bookings/quote kèm JWT người dùng
+        BE->>DB: Đọc bảng giá
+        DB-->>BE: Giá từng khung
+        BE-->>AI: Tổng tiền
+        AI-->>App: proposal gồm sân, giờ, giá
+        App-->>U: Thẻ xác nhận
+        U->>App: Bấm xác nhận
+        App->>BE: POST /api/bookings kèm Idempotency-Key
+        BE-->>App: Đơn đã tạo
+        App-->>U: Đặt sân thành công
+    end
+
+
+

@@ -1,0 +1,19 @@
+flowchart TD
+    A([Chủ sân mở ứng dụng]) --> B{"Đã có tài khoản?"}
+    B -- Chưa --> C["POST /api/chu-san/register"]
+    C --> D{"Email đã dùng?"}
+    D -- Rồi --> E["400 EMAIL_EXISTED"]
+    E --> C
+    D -- Chưa --> F["Băm BCrypt, lưu bảng chuSan"]
+    F --> G["POST /api/chu-san/login"]
+    B -- Rồi --> G
+    G --> H{"Mật khẩu khớp?"}
+    H -- Không --> I["401 Sai email hoặc mật khẩu"]
+    I --> G
+    H -- Có --> J["Trả token"]
+    J --> K["POST /api/fcm/save-token"]
+    K --> L([Chờ thông báo đơn mới])
+    L --> M["Có đơn đặt vào sân của mình"]
+    M --> N["Nhận thông báo đẩy"]
+    N --> O([Xác nhận đơn ngoài hệ thống])
+

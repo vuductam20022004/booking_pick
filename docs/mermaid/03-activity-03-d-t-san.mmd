@@ -1,0 +1,24 @@
+flowchart TD
+    A([Chọn sân]) --> B["GET bảng giá và khung giờ đã đặt"]
+    B --> C[Chọn ngày và các khung 30 phút]
+    C --> D["POST /api/bookings/quote"]
+    D --> E{"Sân có bảng giá cho khung này?"}
+    E -- Không --> F["400 PRICE_NOT_CONFIGURED<br/>Không cho đặt"]
+    F --> C
+    E -- Có --> G["Hiện tổng tiền server tính"]
+    G --> H[Chọn phương thức thanh toán]
+    H --> I["Sinh Idempotency-Key<br/>POST /api/bookings"]
+    I --> J{"Hợp lệ?"}
+    J -- "Thiếu trường" --> K["400 kèm tên trường thiếu"]
+    K --> C
+    J -- "Chưa đăng nhập" --> L["401"]
+    J -- Hợp lệ --> M{"Khoá này đã dùng?"}
+    M -- Rồi --> N["Trả lại đúng đơn cũ"]
+    M -- Chưa --> O["Lấy userId từ JWT<br/>Tính lại giá qua PricingService"]
+    O --> P["Lưu booking và booking_detail"]
+    P --> Q["Phát sự kiện BookingCreated"]
+    Q --> R{"Thanh toán MoMo?"}
+    N --> S([Hiện đơn đã tạo])
+    R -- Không --> S
+    R -- Có --> T([Sang luồng thanh toán])
+

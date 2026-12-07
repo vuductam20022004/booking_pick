@@ -1,0 +1,17 @@
+flowchart TD
+    A([Mở màn hình đánh giá]) --> B[Chọn số sao và viết bình luận]
+    B --> C["POST /api/reviews"]
+    C --> D{"Có JWT?"}
+    D -- Không --> E["401"]
+    D -- Có --> F{"soSao trong 1 đến 5?"}
+    F -- Không --> G["400 soSao phải từ 1 đến 5"]
+    G --> B
+    F -- Có --> H{"Người này từng đặt sân đó?"}
+    H -- Chưa --> I["403 Chỉ người đã từng đặt<br/>sân này mới đánh giá được"]
+    H -- Rồi --> J{"Đã đánh giá sân này?"}
+    J -- Rồi --> K["Sửa đánh giá cũ"]
+    J -- Chưa --> L["Thêm đánh giá mới"]
+    K --> M["Tính lại điểm trung bình<br/>từ bảng danhGia"]
+    L --> M
+    M --> N([Danh sách sân hiện điểm mới])
+

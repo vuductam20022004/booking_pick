@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Nhập email và mật khẩu
+    App->>BE: POST /api/auth/login
+    BE->>DB: SELECT users WHERE email
+    DB-->>BE: Bản ghi hoặc rỗng
+    alt Không thấy hoặc mật khẩu sai
+        BE-->>App: 401 code 1003 Sai email hoặc mật khẩu
+        App-->>U: Báo lỗi chung, không nói sai ở đâu
+    else Khớp băm BCrypt
+        BE->>BE: Sinh JWT
+        BE-->>App: token
+        App->>App: Lưu vào TokenStorage
+        App->>BE: GET /api/users/profile
+        BE-->>App: Hồ sơ người dùng
+        App->>BE: PUT /api/users/{id}/fcm-token
+        App-->>U: Vào màn hình chính
+    end
+

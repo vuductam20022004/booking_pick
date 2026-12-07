@@ -1,0 +1,27 @@
+flowchart TD
+    A([Đơn đã tạo]) --> B["POST /api/payment/create-momo"]
+    B --> C{"Đơn thuộc người gọi?"}
+    C -- Không --> D["403"]
+    C -- Có --> E["Đọc total_price của đơn<br/>Bỏ qua số tiền client gửi"]
+    E --> F{"Số tiền trong hạn mức?"}
+    F -- Không --> G["400 PAYMENT_INVALID_AMOUNT"]
+    F -- Có --> H{"Đã có giao dịch cùng orderId?"}
+    H -- Rồi --> I["Trả lại giao dịch cũ"]
+    H -- Chưa --> J["Ký HMAC, gọi API MoMo"]
+    J --> K{"MoMo nhận?"}
+    K -- Không --> L["502 PAYMENT_GATEWAY_UNAVAILABLE<br/>Không lưu giao dịch treo"]
+    K -- Có --> M["Lưu payment_transaction PENDING<br/>Trả qrCodeUrl và deeplink"]
+    I --> N[Hiện mã QR hoặc mở app MoMo]
+    M --> N
+    N --> O[Người dùng trả tiền]
+    O --> P["MoMo gọi POST /momo-ipn"]
+    P --> Q{"Chữ ký HMAC đúng?"}
+    Q -- Không --> R["Bỏ qua dữ liệu<br/>Vẫn trả 204"]
+    Q -- Có --> S["Cập nhật trạng thái<br/>Phát sự kiện PaymentSucceeded"]
+    N --> T["App hỏi check-status mỗi 3 giây"]
+    T --> U{"Đã chốt trạng thái?"}
+    U -- Chưa --> V["Hỏi thẳng MoMo"]
+    V --> T
+    U -- Rồi --> W([Báo kết quả cho người dùng])
+    S --> W
+

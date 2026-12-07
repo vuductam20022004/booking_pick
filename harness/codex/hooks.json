@@ -1,0 +1,18 @@
+{
+  "description": "Run offline checks on Stop when DATSAN_VERIFY_ON_STOP is ai, java or all.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -z \"$DATSAN_VERIFY_ON_STOP\" ]; then printf '{}\\n'; else python3 -B \"$(git rev-parse --show-toplevel)/harness/stop_hook.py\"; fi",
+            "commandWindows": "if (-not $env:DATSAN_VERIFY_ON_STOP) { Write-Output '{}' } else { $datsanRoot = git rev-parse --show-toplevel; $datsanPython = Join-Path $datsanRoot 'ai-service/.venv/Scripts/python.exe'; if (-not (Test-Path -LiteralPath $datsanPython)) { $datsanPython = 'python' }; & $datsanPython -B -X utf8 (Join-Path $datsanRoot 'harness/stop_hook.py'); exit $LASTEXITCODE }",
+            "timeout": 550,
+            "statusMessage": "Checking DatSan verification"
+          }
+        ]
+      }
+    ]
+  }
+}

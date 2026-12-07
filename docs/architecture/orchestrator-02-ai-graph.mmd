@@ -1,0 +1,23 @@
+flowchart TD
+    START([START]) --> R["router<br/>LLM → JSON intent<br/>Lỗi LLM / JSON / nhãn lạ → faq"]
+    R -->|"faq"| F["faq<br/>Qdrant faq top-5<br/>LLM trả lời theo ngữ liệu"]
+    R -->|"advisory"| A["advisory<br/>Qdrant san_profile top-5<br/>LLM tư vấn / so sánh"]
+    R -->|"tools"| T["LLM chọn công cụ và tham số<br/>Python kiểm schema"]
+    T --> G["GET Java · sân, giá, đánh giá, lịch trống, lịch cá nhân"]
+    G --> QTEXT["Python dựng answer và metadata tool"]
+    R -->|"booking"| B["booking<br/>Tìm tối đa 4 hồ sơ làm gợi ý<br/>LLM trích club, date, time, duration"]
+    B --> M{"Đủ trường bắt buộc?"}
+    M -->|"Chưa"| ASK["Hỏi bù trường thiếu<br/>proposal = null"]
+    M -->|"Đủ"| RES["Resolve club: tìm top-1<br/>Không có ngưỡng score"]
+    RES --> PLAN["Python planner<br/>Cắt slot, kiểm giờ mở cửa / quá khứ"]
+    PLAN --> LIVE["GET prices + GET booked-fields<br/>Lọc sân con trống"]
+    LIVE --> AUTH{"Có token và còn sân?"}
+    AUTH -->|"Có"| QUOTE["POST /api/bookings/quote<br/>Giá từ backend Java"]
+    QUOTE --> P["Dựng proposal<br/>Không tạo đơn / không giữ chỗ"]
+    AUTH -->|"Không"| ERR["Thông báo đăng nhập / hết chỗ"]
+    ASK --> ENDNODE([END])
+    F --> ENDNODE
+    A --> ENDNODE
+    QTEXT --> ENDNODE
+    P --> ENDNODE
+    ERR --> ENDNODE

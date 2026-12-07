@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["ready", "blocked", "done", "approved", "changes_requested"]
+    },
+    "summary": {"type": "string"},
+    "items": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["status", "summary", "items"]
+}

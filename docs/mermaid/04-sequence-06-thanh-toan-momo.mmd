@@ -1,0 +1,49 @@
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+    participant MoMo
+
+    App->>BE: POST /api/payment/create-momo
+    BE->>BE: Tách bookingId từ mã đơn
+    BE->>DB: Đọc booking
+    alt Đơn không thuộc người gọi
+        BE-->>App: 403
+    else Đúng chủ đơn
+        DB-->>BE: total_price của đơn
+        BE->>BE: Ký HMAC bằng secret key
+        BE->>MoMo: Tạo giao dịch
+        alt MoMo không phản hồi
+            MoMo-->>BE: Lỗi mạng
+            BE-->>App: 502 PAYMENT_GATEWAY_UNAVAILABLE
+            Note over BE: Không lưu giao dịch treo
+        else MoMo nhận
+            MoMo-->>BE: payUrl, deeplink, qrCodeUrl
+            BE->>DB: INSERT payment_transaction PENDING
+            BE-->>App: Thông tin thanh toán
+            App-->>U: Hiện mã QR
+            U->>MoMo: Quét mã và trả tiền
+            MoMo->>BE: POST /api/payment/momo-ipn
+            BE->>BE: Kiểm chữ ký HMAC
+            alt Chữ ký sai
+                BE-->>MoMo: 204 nhưng bỏ qua dữ liệu
+            else Chữ ký đúng
+                BE->>DB: Cập nhật trạng thái PAID
+                BE--)BE: Phát PaymentSucceededEvent
+                BE-->>MoMo: 204
+            end
+            loop Mỗi 3 giây cho tới khi chốt
+                App->>BE: GET /api/payment/check-status
+                BE->>DB: Đọc trạng thái
+                alt Chưa chốt
+                    BE->>MoMo: Hỏi trực tiếp
+                    MoMo-->>BE: Trạng thái hiện tại
+                end
+                BE-->>App: isPaid
+            end
+            App-->>U: Báo thanh toán thành công
+        end
+    end
+

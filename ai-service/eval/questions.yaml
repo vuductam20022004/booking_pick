@@ -1,0 +1,107 @@
+# Bo cau hoi do chat luong TRUY HOI (retrieval), khong co LLM nao tham gia.
+#
+# Nguyen tac khi them cau hoi:
+#  - Viet theo cach khach THUC SU go: viet thuong, khong dau, sai chinh ta,
+#    noi tat. Neu chi chep lai cau trong faq.yaml thi diem lan nao cung dep
+#    va bai do khong con noi len dieu gi.
+#  - "expect" liet ke MOI tai lieu duoc coi la dung. Cau hoi nao co nhieu dap
+#    an hop le (vd nhieu san deu co bai do xe) thi liet ke het, dung ep mot.
+#  - Cau hoi doi hoi SO SANH ("san nao re nhat") khong thuoc ve day: do la
+#    viec cua tang suy luan, truy hoi chi can mang du ngu lieu ve.
+
+faq:
+  # --- dat san ---
+  - q: làm sao để đặt sân
+    expect: [faq:dat-san-nhu-the-nao]
+  - q: minh muon book san thi lam the nao v
+    expect: [faq:dat-san-nhu-the-nao]
+  - q: 1 ô là bao nhiêu phút vậy
+    expect: [faq:khung-gio-moi-o]
+  - q: chon 4 o la may tieng
+    expect: [faq:khung-gio-moi-o]
+  - q: sao có mấy ô xám không bấm được
+    expect: [faq:mau-o-tren-luoi]
+
+  # --- gia ---
+  - q: tien san tinh kieu gi the
+    expect: [faq:gia-san-tinh-the-nao]
+  - q: đặt giờ nào thì rẻ
+    expect: [faq:gio-cao-diem-dat-hon, faq:gia-san-tinh-the-nao]
+  - q: sao buổi tối lại đắt hơn
+    expect: [faq:gio-cao-diem-dat-hon]
+
+  # --- don hang ---
+  - q: tôi đặt nhầm giờ rồi huỷ được không
+    expect: [faq:huy-don-dat-san]
+  - q: xem lai nhung san da dat o dau
+    expect: [faq:xem-lai-don-da-dat]
+  - q: nãy mạng lag tôi bấm 2 lần có bị trừ tiền 2 lần ko
+    expect: [faq:bam-dat-hai-lan]
+  - q: app báo khung giờ đã có người đặt là sao
+    expect: [faq:dat-trung-gio]
+
+  # --- thanh toan ---
+  - q: co the tra tien bang nhung cach nao
+    expect: [faq:phuong-thuc-thanh-toan]
+  - q: quét QR momo thế nào
+    expect: [faq:thanh-toan-momo]
+  - q: đặt trước rồi ra sân trả tiền được không
+    expect: [faq:thanh-toan-tra-sau, faq:phuong-thuc-thanh-toan]
+  - q: momo trừ tiền rồi mà app vẫn chưa báo gì
+    expect: [faq:chua-nhan-thong-bao]
+
+  # --- tai khoan ---
+  - q: dang ky tai khoan moi
+    expect: [faq:tao-tai-khoan]
+  - q: tôi quên mất mật khẩu rồi
+    expect: [faq:quen-mat-khau]
+  - q: chưa đăng nhập có đặt được sân không
+    expect: [faq:can-dang-nhap-de-dat]
+  - q: doi so dien thoai trong app o dau
+    expect: [faq:doi-thong-tin-ca-nhan]
+
+  # --- tu van / tien ich ---
+  - q: em mới tập chơi nên đặt sân nào
+    expect: [faq:san-cho-nguoi-moi]
+  - q: troi mua thi danh o dau
+    expect: [faq:san-co-mai-che]
+  - q: không có vợt thì sao
+    expect: [faq:thue-vot-bong]
+  - q: để xe máy ở đâu
+    expect: [faq:gui-xe-o-dau]
+  - q: muốn chấm sao cho sân
+    expect: [faq:danh-gia-san]
+  - q: san mo cua tu may gio
+    expect: [faq:gio-mo-cua]
+  - q: muon goi cho chu san thi lam sao
+    expect: [faq:lien-he-chu-san]
+
+san_profile:
+  - q: có sân nào ở cầu giấy không
+    expect: [san:1]
+  - q: san o my dinh
+    expect: [san:2]
+  - q: sân khu vực hoàng mai
+    expect: [san:3]
+  - q: sân nào có đèn chiếu sáng để chơi buổi tối
+    expect: [san:2]
+  - q: sân nào có phòng thay đồ
+    expect: [san:1]
+  - q: san nao co nha ve sinh
+    expect: [san:3]
+  - q: chỗ nào có massage
+    expect: [san:4]
+  - q: sân nào hợp cho người mới chơi
+    expect: [san:3]
+  - q: sân mới xây chất lượng cao
+    expect: [san:2]
+  - q: cho xin zalo chủ sân
+    expect: [san:4]
+  - q: sân cầu giấy đóng cửa lúc mấy giờ
+    expect: [san:1]
+  - q: sân nào được 4.7 sao
+    expect: [san:2]
+  - q: san nao co cho do xe
+    expect: [san:1, san:2, san:3]
+  - q: sân nào có bán nước uống
+    expect: [san:1]

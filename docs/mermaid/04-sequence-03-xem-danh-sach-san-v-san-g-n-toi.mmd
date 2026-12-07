@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant OS as Hệ điều hành
+    participant BE
+    participant DB
+
+    App->>BE: GET /api/sans
+    BE->>DB: Lọc sân có tên, kèm điểm đánh giá
+    DB-->>BE: 24 sân
+    BE-->>App: Danh sách thứ tự mặc định
+    App-->>U: Hiển thị
+
+    U->>App: Bấm Gần tôi
+    App->>OS: Kiểm dịch vụ vị trí và quyền
+    alt Chưa có quyền
+        OS-->>U: Hộp thoại xin quyền
+        U-->>OS: Chọn đồng ý hoặc từ chối
+    end
+    OS-->>App: Kết quả quyền
+    alt Không lấy được vị trí
+        App-->>U: Dải nhắc kèm nút Thử lại và Cài đặt
+        Note over App: Danh sách cũ vẫn hiển thị
+    else Lấy được toạ độ
+        App->>BE: GET /api/sans kèm lat, lng
+        BE->>DB: Haversine, sắp xếp gần trước
+        DB-->>BE: Sân kèm khoangCachKm
+        BE-->>App: Danh sách đã sắp
+        App-->>U: Hiện khoảng cách trên từng thẻ
+    end
+

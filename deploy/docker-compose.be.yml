@@ -1,0 +1,97 @@
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: datsan-mssql
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${MSSQL_PASSWORD}"
+      MSSQL_PID: "Express"
+    ports:
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+      - ./backups:/var/opt/mssql/backups
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -C -Q \"SELECT 1\" || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  qdrant:
+    image: qdrant/qdrant:v1.16.1
+    container_name: datsan-qdrant
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__ENABLE_CORS: "false"
+
+  backend:
+    image: datsan-backend:pilot
+    build:
+      context: ../demo
+      dockerfile: Dockerfile
+    container_name: datsan-backend
+    restart: unless-stopped
+    depends_on:
+      mssql:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:sqlserver://mssql:1433;databaseName=${MSSQL_DB};encrypt=false;trustServerCertificate=true"
+      SPRING_DATASOURCE_USERNAME: "${MSSQL_USER}"
+      SPRING_DATASOURCE_PASSWORD: "${MSSQL_PASSWORD}"
+      APP_JWT_SECRET: "${JWT_SECRET}"
+      VIETMAP_TILE_KEY: "${VIETMAP_TILE_KEY:-}"
+      VIETMAP_SEARCH_KEY: "${VIETMAP_SEARCH_KEY:-}"
+      MOMO_ENABLED: "${MOMO_ENABLED:-true}"
+      MOMO_PARTNER_CODE: "${MOMO_PARTNER_CODE:-MOMO}"
+      MOMO_ACCESS_KEY: "${MOMO_ACCESS_KEY:-}"
+      MOMO_SECRET_KEY: "${MOMO_SECRET_KEY:-}"
+      MOMO_REDIRECT_URL: "${MOMO_REDIRECT_URL:-https://momo.vn/return}"
+      MOMO_IPN_URL: "${MOMO_IPN_URL:-https://example.com/api/payment/momo-ipn}"
+
+  ai-service:
+    image: datsan-ai:pilot
+    build:
+      context: ../ai-service
+      dockerfile: Dockerfile
+    container_name: datsan-ai
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    ports:
+      - "8001:8001"
+    volumes:
+      - fastembed_cache:/app/.fastembed_cache
+    environment:
+      QDRANT_URL: "http://qdrant:6333"
+      QDRANT_COLLECTION_PREFIX: "${QDRANT_COLLECTION_PREFIX:-datsan}"
+      EMBEDDING_MODEL: "${EMBEDDING_MODEL:-intfloat/multilingual-e5-large}"
+      TEXT_NORMALIZE: "${TEXT_NORMALIZE:-fold}"
+      MSSQL_HOST: "mssql"
+      MSSQL_PORT: "1433"
+      MSSQL_DB: "${MSSQL_DB}"
+      MSSQL_USER: "${MSSQL_USER}"
+      MSSQL_PASSWORD: "${MSSQL_PASSWORD}"
+      MSSQL_DRIVER: "ODBC Driver 18 for SQL Server"
+      BOOKING_API_BASE_URL: "http://backend:8080"
+      LLM_PROVIDER: "${LLM_PROVIDER:-openrouter}"
+      LLM_FALLBACK: "${LLM_FALLBACK:-}"
+      OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:-}"
+      OPENROUTER_CHAT_MODEL: "${OPENROUTER_CHAT_MODEL:-qwen/qwen3.7-flash}"
+      OPENROUTER_REASONING: "${OPENROUTER_REASONING:-off}"
+      WEATHERAPI_KEY: "${WEATHERAPI_KEY:-}"
+
+volumes:
+  mssql_data:
+  qdrant_storage:
+  fastembed_cache:

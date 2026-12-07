@@ -1,0 +1,36 @@
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant AI
+    participant LLM
+    participant Qdrant
+    participant BE
+    participant DB
+
+    U->>App: "đặt sân Cầu Giấy tối mai 2 tiếng"
+    App->>AI: POST /chat kèm JWT và lịch sử
+    AI->>LLM: Phân loại câu hỏi
+    LLM-->>AI: intent booking
+    AI->>LLM: Trích sân, ngày, giờ, thời lượng
+    LLM-->>AI: Các trường đã trích
+    alt Thiếu thông tin
+        AI-->>App: Câu hỏi lại phần còn thiếu
+        App-->>U: Hiển thị câu hỏi
+    else Đủ thông tin
+        AI->>Qdrant: Tìm sân theo ngữ nghĩa
+        Qdrant-->>AI: Hồ sơ sân khớp nhất
+        AI->>BE: GET /api/bookings/booked-fields
+        BE-->>AI: Khung giờ đã đặt
+        AI->>BE: POST /api/bookings/quote kèm JWT người dùng
+        BE->>DB: Đọc bảng giá
+        DB-->>BE: Giá từng khung
+        BE-->>AI: Tổng tiền
+        AI-->>App: proposal gồm sân, giờ, giá
+        App-->>U: Thẻ xác nhận
+        U->>App: Bấm xác nhận
+        App->>BE: POST /api/bookings kèm Idempotency-Key
+        BE-->>App: Đơn đã tạo
+        App-->>U: Đặt sân thành công
+    end
+

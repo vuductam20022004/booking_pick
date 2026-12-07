@@ -1,0 +1,27 @@
+flowchart TD
+    A([Mở danh sách sân]) --> B["GET /api/sans<br/>Thứ tự mặc định"]
+    B --> C{"Người dùng bấm Gần tôi?"}
+    C -- Không --> Z([Hiển thị danh sách])
+    C -- Có --> D{"Dịch vụ vị trí bật?"}
+    D -- Không --> E["Nhắc bật GPS<br/>Nút mở Cài đặt"]
+    D -- Có --> F{"Đã có quyền?"}
+    F -- Chưa --> G[Hiện hộp thoại xin quyền]
+    G --> H{"Người dùng chọn gì?"}
+    H -- Từ chối --> I["Nhắc chưa cho phép<br/>Nút Thử lại"]
+    H -- Từ chối vĩnh viễn --> J["Nhắc mở Cài đặt ứng dụng"]
+    H -- Đồng ý --> K[Lấy toạ độ, chờ tối đa 10 giây]
+    F -- Rồi --> K
+    K --> L{"Lấy được trong 10 giây?"}
+    L -- Không --> M["Nhắc chưa lấy được vị trí<br/>Nút Thử lại"]
+    L -- Có --> N["GET /api/sans kèm lat, lng"]
+    N --> O["Tính Haversine trong SQL<br/>Sắp xếp gần trước"]
+    O --> P{"Có truyền bán kính?"}
+    P -- Có --> Q["Loại sân chưa có toạ độ"]
+    P -- Không --> R["Giữ sân chưa có toạ độ<br/>Xếp cuối danh sách"]
+    Q --> Z
+    R --> Z
+    E --> Z
+    I --> Z
+    J --> Z
+    M --> Z
+

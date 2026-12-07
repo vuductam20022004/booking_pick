@@ -1,0 +1,34 @@
+flowchart TB
+    APP["App Flutter / client<br/>Source nằm ngoài workspace"]
+    subgraph AI["AI service · Python / FastAPI · cổng 8000 theo README"]
+        CHAT["POST /chat<br/>message + history + Authorization + location tùy chọn"]
+        GRAPH["LangGraph orchestrator<br/>router → một nhánh → END"]
+        READ["BookingApiClient<br/>Tra cứu sân, giá, đánh giá, lịch và quote"]
+        CHAT --> GRAPH --> READ
+    end
+    subgraph JAVA["Backend · Spring Boot 3.2.2 / Java 21 · cổng 8080"]
+        SEC["Spring Security / JWT"]
+        API["REST Controllers"]
+        SVC["Booking · Pricing · Payment<br/>User · ChuSan · San · Review"]
+        EVT["Spring ApplicationEventPublisher<br/>Listener đồng bộ"]
+        SEC --> API --> SVC --> EVT
+    end
+    SQL[("SQL Server · appDatSan")]
+    Q[("Qdrant · 6333 REST / 6334 gRPC")]
+    LLM["LLM tương thích OpenAI<br/>Qwen / OpenRouter / Gemini / Fake"]
+    ING["CLI ingest<br/>FAQ YAML + hồ sơ sân + bảng giá"]
+    MOMO["MoMo gateway"]
+    FCM["Firebase Cloud Messaging"]
+    APP -->|"Chat"| CHAT
+    CHAT -->|"answer, intent, proposal, sources và tool nếu có"| APP
+    APP -->|"REST; xác nhận rồi tạo booking"| SEC
+    READ -->|"API đọc · quote và lịch cá nhân cần Bearer"| SEC
+    GRAPH -->|"Truy hồi"| Q
+    GRAPH -->|"Phân loại, trích xuất, sinh câu trả lời"| LLM
+    SVC -->|"JPA / native SQL"| SQL
+    ING -->|"Đọc hồ sơ từ SQL bằng ODBC"| SQL
+    ING -->|"Embedding rồi recreate / upsert"| Q
+    SVC -->|"Feign create / query"| MOMO
+    MOMO -->|"IPN public, kiểm HMAC trong service"| API
+    EVT -->|"Lưu notification"| SQL
+    EVT -->|"Push cho khách hàng"| FCM

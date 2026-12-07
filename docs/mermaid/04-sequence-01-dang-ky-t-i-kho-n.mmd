@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor U as Khách
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Nhập họ tên, email, SĐT, mật khẩu
+    App->>BE: POST /api/user/register
+    BE->>DB: Tìm theo email
+    DB-->>BE: Kết quả
+    alt Email đã tồn tại
+        BE-->>App: 400 EMAIL_EXISTED
+        App-->>U: Báo email đã dùng
+    else Email chưa dùng
+        BE->>DB: Tìm theo số điện thoại
+        DB-->>BE: Kết quả
+        alt SĐT đã tồn tại
+            BE-->>App: 400 PHONE_EXISTED
+        else Hợp lệ
+            BE->>BE: Băm mật khẩu BCrypt
+            BE->>DB: INSERT users
+            DB-->>BE: id mới
+            BE-->>App: 200 Tạo tài khoản thành công
+            App-->>U: Chuyển sang màn hình đăng nhập
+        end
+    end
+

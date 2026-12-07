@@ -1,0 +1,36 @@
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Chọn các khung 30 phút
+    App->>BE: POST /api/bookings/quote
+    BE->>DB: Đọc bảng giá của sân
+    alt Sân chưa có bảng giá
+        BE-->>App: 400 PRICE_NOT_CONFIGURED
+        App-->>U: Báo chưa đặt được sân này
+    else Có bảng giá
+        DB-->>BE: Giá từng khung
+        BE-->>App: totalPrice và chi tiết từng slot
+        App-->>U: Hiện tổng tiền để xác nhận
+        U->>App: Xác nhận đặt
+        App->>App: Sinh Idempotency-Key
+        App->>BE: POST /api/bookings kèm khoá
+        BE->>BE: Lấy userId từ JWT
+        BE->>DB: Tra khoá chống trùng
+        alt Khoá đã dùng
+            DB-->>BE: booking_id cũ
+            BE-->>App: Trả lại đúng đơn cũ
+        else Khoá mới
+            BE->>BE: Tính lại giá qua PricingService
+            BE->>DB: INSERT booking và booking_detail
+            DB-->>BE: id đơn
+            BE->>DB: Lưu Idempotency-Key
+            BE--)BE: Phát BookingCreatedEvent
+            BE-->>App: Đơn đã tạo
+        end
+        App-->>U: Đặt sân thành công
+    end
+

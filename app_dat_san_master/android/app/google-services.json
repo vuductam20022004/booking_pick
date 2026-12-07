@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "298531970530",
+    "project_id": "appdatsan-ce64e",
+    "storage_bucket": "appdatsan-ce64e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:298531970530:android:3cbce384f6f07483afadbb",
+        "android_client_info": {
+          "package_name": "com.example.app_dat_san_master"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyApk-ur-ZZ8hfJquyhxtP2Ecfq0-DT3DFA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

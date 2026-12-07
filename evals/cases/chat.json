@@ -1,0 +1,36 @@
+[
+  {
+    "id": "faq-grounds-answer",
+    "request": {"message": "Đặt sân bằng cách nào?"},
+    "model": ["{\"intent\": \"faq\"}", "Chọn sân trong ứng dụng."],
+    "intent": "faq",
+    "sources": ["faq:booking"],
+    "calls": []
+  },
+  {
+    "id": "booking-proposal-uses-java-quote",
+    "request": {"message": "Đặt sân Cầu Giấy ngày 28/10/2099, 19:00 một tiếng"},
+    "authorization": "Bearer fixture",
+    "model": ["{\"intent\": \"booking\"}", "complete_booking"],
+    "intent": "booking",
+    "price": 270000,
+    "calls": ["GET /api/fields/1/prices", "GET /api/bookings/booked-fields", "POST /api/bookings/quote", "GET /api/sans"]
+  },
+  {
+    "id": "booking-without-auth-does-not-quote",
+    "request": {"message": "Đặt sân Cầu Giấy ngày 28/10/2099, 19:00 một tiếng"},
+    "model": ["{\"intent\": \"booking\"}", "complete_booking"],
+    "intent": "booking",
+    "calls": ["GET /api/fields/1/prices", "GET /api/bookings/booked-fields"]
+  },
+  {
+    "id": "booking-follow-up-asks-for-missing-fields",
+    "request": {
+      "message": "Ở Cầu Giấy",
+      "history": [{"role": "user", "content": "Tôi muốn đặt sân"}]
+    },
+    "model": ["{\"intent\": \"booking\"}", "{\"club_name\":\"Cầu Giấy\"}", "Bạn muốn chơi ngày nào?"],
+    "intent": "booking",
+    "calls": []
+  }
+]

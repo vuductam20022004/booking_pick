@@ -1,0 +1,18 @@
+flowchart TD
+    A([Đơn được lưu]) --> B["Phát BookingCreatedEvent"]
+    B --> C["BookingNotificationListener nhận"]
+    C --> D["Ghi notifications cho người đặt"]
+    C --> E["Ghi chu_san_notifications cho chủ sân"]
+    E --> F{"Chủ sân có FCM token?"}
+    F -- Không --> G["Chỉ lưu trong CSDL"]
+    F -- Có --> H["Đẩy thông báo qua Firebase"]
+    I([Thanh toán thành công]) --> J["Phát PaymentSucceededEvent"]
+    J --> K["PaymentNotificationListener nhận"]
+    K --> D
+    D -.-> L["CHƯA BẬT: API đọc thông báo<br/>NotificationController còn bị comment"]
+    L -.-> M[Hiện danh sách thông báo]
+    M -.-> N{"Người dùng mở một thông báo?"}
+    N -. Có .-> O["PUT /{id}/read"]
+    O -.-> P([Đánh dấu đã đọc])
+    N -. Không .-> P
+

@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App
+    participant BE
+    participant DB
+
+    U->>App: Mở tab Lịch sử
+    App->>BE: GET /api/users/profile
+    BE-->>App: Hồ sơ hoặc 401
+    alt Token hết hạn
+        App-->>U: Mời đăng nhập lại
+    else Còn hiệu lực
+        App->>BE: GET /api/bookings/booked-user
+        BE->>BE: Lấy userId từ JWT
+        BE->>DB: JOIN booking, booking_detail, san, chuSan, users
+        Note over DB: ORDER BY booking_date DESC, time_start
+        DB-->>BE: Các dòng lịch sử đã sắp
+        BE-->>App: Danh sách
+        App-->>U: Mới nhất lên đầu
+    end
+

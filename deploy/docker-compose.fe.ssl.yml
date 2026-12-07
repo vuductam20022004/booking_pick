@@ -1,0 +1,29 @@
+services:
+  frontend:
+    image: datsan-frontend:pilot
+    container_name: datsan-frontend
+    restart: unless-stopped
+    expose:
+      - "80"
+    environment:
+      BE_HOST: "${BE_HOST:-13.236.195.44}"
+      BE_PORT: "${BE_PORT:-8080}"
+      AI_PORT: "${AI_PORT:-8001}"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: datsan-caddy
+    restart: unless-stopped
+    depends_on:
+      - frontend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

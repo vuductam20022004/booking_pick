@@ -1,0 +1,288 @@
+# FAQ nguon cho AI agent. Moi muc la MOT tai lieu duoc nhung rieng.
+#
+# Quy uoc viet:
+#  - "question" la cach hoi pho bien nhat; "variants" la nhung cach hoi khac
+#    ma nguoi dung thuc te go ra. Ca hai deu duoc ghep vao van ban nhung, vi
+#    cau hoi cua khach giong cau hoi mau hon la giong cau tra loi.
+#  - "answer" phai tu dung mot minh: agent se doc no de tra loi, khong duoc
+#    phu thuoc vao muc khac.
+#  - id dat theo chu de, khong danh so, de them/bot khong lam lech eval.
+
+- id: dat-san-nhu-the-nao
+  topic: dat-san
+  question: Làm thế nào để đặt sân trên ứng dụng?
+  variants:
+    - đặt sân kiểu gì
+    - hướng dẫn đặt sân
+    - muốn book sân thì làm sao
+    - các bước đặt sân
+  answer: >-
+    Vào tab "Đặt Sân", chọn sân bạn muốn, bấm "Đặt sân ngay" rồi chọn ngày và
+    các khung giờ còn trống trên lưới. Sau khi chọn xong bấm "Tiếp theo",
+    kiểm tra lại thông tin và bấm "Xác nhận và thanh toán", cuối cùng chọn
+    hình thức thanh toán và bấm "Xác nhận đặt".
+
+- id: khung-gio-moi-o
+  topic: dat-san
+  question: Mỗi ô trên lưới đặt sân là bao nhiêu phút?
+  variants:
+    - một slot bao lâu
+    - đặt tối thiểu bao nhiêu phút
+    - chọn 2 ô là mấy tiếng
+  answer: >-
+    Mỗi ô là 30 phút. Chọn 2 ô liền nhau là 1 tiếng. Bạn có thể chọn nhiều ô
+    trên cùng một sân hoặc trên nhiều sân khác nhau trong cùng một lần đặt.
+
+- id: mau-o-tren-luoi
+  topic: dat-san
+  question: Các màu ô trên lưới đặt sân nghĩa là gì?
+  variants:
+    - ô màu xám là sao
+    - ô đỏ nghĩa là gì
+    - tại sao có ô không bấm được
+  answer: >-
+    Ô trắng là khung giờ còn trống, ô đỏ là đã có người đặt, ô xám là tạm đóng
+    (ngoài giờ mở cửa hoặc đã qua giờ hiện tại), ô xanh là khung giờ bạn đang
+    chọn. Chỉ ô trắng mới bấm chọn được.
+
+- id: gia-san-tinh-the-nao
+  topic: gia
+  question: Giá sân được tính như thế nào?
+  variants:
+    - tính tiền kiểu gì
+    - sao mỗi khung giờ giá khác nhau
+    - bảng giá tính ra sao
+  answer: >-
+    Mỗi sân có bảng giá theo khung giờ trong ngày, ví dụ 05:00-12:00,
+    12:00-18:00 và 18:00-23:00, và mỗi loại sân (sân A, sân V) có mức giá
+    riêng. Tổng tiền là tổng giá của các ô giờ bạn chọn. Số tiền cuối cùng
+    luôn do máy chủ tính lại khi bạn xác nhận, nên bạn sẽ không bị tính sai.
+
+- id: gio-cao-diem-dat-hon
+  topic: gia
+  question: Vì sao giờ tối đắt hơn giờ trưa?
+  variants:
+    - giờ nào rẻ nhất
+    - đặt giờ nào tiết kiệm
+    - khung giờ nào giá cao
+  answer: >-
+    Khung giờ tối (thường từ 18:00) là giờ cao điểm nên giá cao hơn. Khung
+    giờ trưa, khoảng 12:00-18:00, thường là khung rẻ nhất trong ngày. Nếu bạn
+    muốn tiết kiệm, hãy chọn khung giờ trưa hoặc sáng sớm.
+
+- id: huy-don-dat-san
+  topic: don-hang
+  question: Tôi có huỷ đơn đặt sân được không?
+  variants:
+    - muốn huỷ sân đã đặt
+    - huỷ đơn thế nào
+    - đặt nhầm giờ thì làm sao
+  answer: >-
+    Ứng dụng chưa có nút tự huỷ đơn. Nếu bạn đặt nhầm, hãy liên hệ trực tiếp
+    chủ sân theo thông tin trong phần chi tiết sân để được hỗ trợ đổi hoặc
+    huỷ khung giờ.
+
+- id: xem-lai-don-da-dat
+  topic: don-hang
+  question: Xem lại các sân tôi đã đặt ở đâu?
+  variants:
+    - lịch sử đặt sân ở đâu
+    - kiểm tra đơn đã đặt
+    - xem đơn cũ
+  answer: >-
+    Vào tab "Lịch sử" ở thanh dưới cùng. Ở đó liệt kê các đơn bạn đã đặt kèm
+    tên sân, ngày, khung giờ và số tiền.
+
+- id: dat-trung-gio
+  topic: don-hang
+  question: Nếu hai người cùng đặt một khung giờ thì sao?
+  variants:
+    - bị đặt trùng giờ
+    - người khác đặt trước thì sao
+    - sao báo khung giờ đã có người đặt
+  answer: >-
+    Hệ thống kiểm tra lại khung giờ ngay lúc tạo đơn, nên chỉ người bấm xác
+    nhận trước mới giữ được giờ đó. Người sau sẽ nhận thông báo khung giờ đã
+    có người đặt và cần chọn giờ khác.
+
+- id: bam-dat-hai-lan
+  topic: don-hang
+  question: Tôi lỡ bấm xác nhận hai lần, có bị tính tiền hai lần không?
+  variants:
+    - mạng lag bấm lại có bị đặt trùng
+    - bấm đặt nhiều lần
+    - có bị tạo hai đơn không
+  answer: >-
+    Không. Mỗi lần bấm đặt, ứng dụng gửi kèm một mã chống trùng; nếu mất mạng
+    rồi thử lại, máy chủ trả về đúng đơn cũ thay vì tạo đơn thứ hai.
+
+- id: phuong-thuc-thanh-toan
+  topic: thanh-toan
+  question: Ứng dụng hỗ trợ những hình thức thanh toán nào?
+  variants:
+    - trả tiền bằng cách nào
+    - có những cách thanh toán gì
+    - thanh toán ra sao
+  answer: >-
+    Hiện có ba lựa chọn: chuyển khoản ngân hàng, thanh toán MoMo bằng mã QR,
+    và thanh toán trả sau (trả trực tiếp tại sân).
+
+- id: thanh-toan-momo
+  topic: thanh-toan
+  question: Thanh toán bằng MoMo thì làm thế nào?
+  variants:
+    - quét mã momo
+    - trả bằng ví momo
+    - momo thanh toán sao
+  answer: >-
+    Ở màn hình thanh toán, chọn "Thanh toán MOMO", ứng dụng sẽ hiện mã QR.
+    Mở ứng dụng MoMo quét mã đó và xác nhận. Đơn chuyển sang trạng thái đã
+    thanh toán ngay khi MoMo báo về cho hệ thống, bạn sẽ nhận được thông báo.
+
+- id: thanh-toan-tra-sau
+  topic: thanh-toan
+  question: Thanh toán trả sau là gì?
+  variants:
+    - trả tiền tại sân
+    - đặt trước trả sau
+    - không trả trước được không
+  answer: >-
+    Trả sau nghĩa là bạn giữ chỗ trước và trả tiền trực tiếp tại sân khi đến
+    chơi. Đơn vẫn được ghi nhận và giữ khung giờ cho bạn.
+
+- id: chua-nhan-thong-bao
+  topic: thanh-toan
+  question: Tôi đã trả tiền MoMo nhưng chưa thấy đơn cập nhật?
+  variants:
+    - trả tiền rồi mà đơn vẫn chưa thanh toán
+    - momo trừ tiền rồi nhưng app chưa báo
+    - không nhận được thông báo thanh toán
+  answer: >-
+    Trạng thái đơn được cập nhật khi MoMo gửi xác nhận về hệ thống, thường chỉ
+    sau vài giây. Nếu sau vài phút vẫn chưa thấy, hãy mở lại tab "Lịch sử" để
+    làm mới; nếu vẫn chưa đúng, liên hệ chủ sân kèm mã đơn để được đối soát.
+
+- id: tao-tai-khoan
+  topic: tai-khoan
+  question: Làm sao để tạo tài khoản?
+  variants:
+    - đăng ký tài khoản
+    - chưa có tài khoản thì sao
+    - mở tài khoản mới
+  answer: >-
+    Ở màn hình đăng nhập, chọn "Đăng ký", nhập họ tên, email, số điện thoại và
+    mật khẩu. Sau khi đăng ký xong bạn đăng nhập bằng email và mật khẩu vừa tạo.
+
+- id: quen-mat-khau
+  topic: tai-khoan
+  question: Tôi quên mật khẩu thì phải làm gì?
+  variants:
+    - mất mật khẩu
+    - đổi mật khẩu
+    - không đăng nhập được
+  answer: >-
+    Hiện ứng dụng chưa có chức năng tự đặt lại mật khẩu. Bạn liên hệ bộ phận hỗ
+    trợ để được cấp lại mật khẩu mới, sau đó đăng nhập và đổi lại trong phần
+    thông tin tài khoản.
+
+- id: can-dang-nhap-de-dat
+  topic: tai-khoan
+  question: Không đăng nhập thì đặt sân được không?
+  variants:
+    - phải đăng nhập mới đặt được à
+    - xem sân mà chưa đăng nhập
+    - đặt sân cần tài khoản không
+  answer: >-
+    Bạn có thể xem danh sách sân và bảng giá mà không cần đăng nhập, nhưng để
+    tạo đơn đặt sân thì bắt buộc phải đăng nhập, vì đơn được ghi theo đúng tài
+    khoản của bạn.
+
+- id: doi-thong-tin-ca-nhan
+  topic: tai-khoan
+  question: Tôi đổi số điện thoại trong tài khoản ở đâu?
+  variants:
+    - sửa thông tin cá nhân
+    - cập nhật hồ sơ
+    - đổi tên hiển thị
+  answer: >-
+    Vào tab "Thông tin" ở thanh dưới cùng, mở phần hồ sơ cá nhân, sửa tên, số
+    điện thoại hoặc địa chỉ rồi lưu lại.
+
+- id: san-cho-nguoi-moi
+  topic: tu-van
+  question: Tôi mới chơi pickleball, nên chọn sân nào?
+  variants:
+    - người mới nên đặt sân nào
+    - sân nào phù hợp người mới tập
+    - chưa biết chơi thì chọn sân gì
+  answer: >-
+    Bạn nên chọn sân có ghi chú phù hợp cho người mới và có dịch vụ hướng dẫn
+    viên hoặc cho thuê vợt, bóng, để không phải tự chuẩn bị dụng cụ. Xem phần
+    "Tiện ích" trong chi tiết từng sân để biết sân nào có các dịch vụ đó.
+
+- id: san-co-mai-che
+  topic: tu-van
+  question: Trời mưa thì chơi ở sân nào?
+  variants:
+    - sân trong nhà
+    - sân có mái che
+    - mưa có chơi được không
+  answer: >-
+    Hãy chọn sân có tiện ích "Sân trong nhà" trong phần chi tiết sân. Các sân
+    ngoài trời sẽ bị ảnh hưởng khi mưa, bạn nên liên hệ chủ sân trước khi đến.
+
+- id: thue-vot-bong
+  topic: tu-van
+  question: Tôi không có vợt thì thuê ở đâu?
+  variants:
+    - thuê vợt
+    - mượn bóng
+    - không mang dụng cụ
+  answer: >-
+    Một số sân có tiện ích "Cho thuê vợt, bóng". Bạn xem mục "Tiện ích" trong
+    chi tiết sân để chọn sân có dịch vụ này, hoặc hỏi trực tiếp chủ sân.
+
+- id: gui-xe-o-dau
+  topic: tien-ich
+  question: Sân có chỗ gửi xe không?
+  variants:
+    - đỗ ô tô
+    - bãi để xe
+    - gửi xe máy
+  answer: >-
+    Phần "Tiện ích" của mỗi sân ghi rõ sân có bãi đỗ xe hay chỗ để ôtô hay
+    không. Bạn kiểm tra ở đó trước khi đi.
+
+- id: danh-gia-san
+  topic: tien-ich
+  question: Tôi đánh giá sân sau khi chơi ở đâu?
+  variants:
+    - viết nhận xét sân
+    - chấm sao cho sân
+    - góp ý về sân
+  answer: >-
+    Mở chi tiết sân và kéo xuống mục "Đánh giá". Ở đó bạn xem được nhận xét
+    của người chơi khác và để lại số sao cùng bình luận của mình.
+
+- id: gio-mo-cua
+  topic: tien-ich
+  question: Sân mở cửa mấy giờ?
+  variants:
+    - giờ hoạt động
+    - sân đóng cửa lúc mấy giờ
+    - mở sớm nhất mấy giờ
+  answer: >-
+    Giờ mở cửa khác nhau theo từng sân và được ghi ngay dưới tên sân trong màn
+    hình chi tiết, ví dụ 05:00 - 22:00. Lưới đặt sân chỉ cho chọn trong khoảng
+    giờ mở cửa đó.
+
+- id: lien-he-chu-san
+  topic: tien-ich
+  question: Làm sao liên hệ chủ sân?
+  variants:
+    - số điện thoại chủ sân
+    - hỏi chủ sân
+    - liên lạc với sân
+  answer: >-
+    Thông tin liên hệ nằm trong phần chú thích ở màn hình chi tiết sân. Một số
+    sân ghi kèm số điện thoại hoặc Zalo của chủ sân ở đó.

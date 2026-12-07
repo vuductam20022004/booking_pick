@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiến độ đồ án đặt sân</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: một cột đọc dọc, mỗi phần là một băng có nhãn số thứ tự; sơ đồ nằm trong khung tràn ngang riêng. */
+  :root {
+    --bg: #f6f7f6;
+    --surface: #ffffff;
+    --ink: #15201d;
+    --ink-soft: #5a6b66;
+    --line: #dde4e1;
+    --accent: #00897b;
+    --accent-soft: #e0f0ed;
+    --good: #2e7d32;
+    --warn: #b26a00;
+    --crit: #b3261e;
+    --font-display: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101715;
+      --surface: #182220;
+      --ink: #e8efec;
+      --ink-soft: #9aaaa5;
+      --line: #2b3734;
+      --accent: #4db6ac;
+      --accent-soft: #1d2f2c;
+      --good: #81c784;
+      --warn: #e0a33a;
+      --crit: #e57373;
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #101715;
+    --surface: #182220;
+    --ink: #e8efec;
+    --ink-soft: #9aaaa5;
+    --line: #2b3734;
+    --accent: #4db6ac;
+    --accent-soft: #1d2f2c;
+    --good: #81c784;
+    --warn: #e0a33a;
+    --crit: #e57373;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 40px 64px;
+  }
+
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  h2 { font-size: clamp(20px, 3.4vw, 26px); font-weight: 800; letter-spacing: -0.01em; }
+  h3 { font-size: 16px; font-weight: 600; }
+  p { margin: 0; }
+
+  .masthead { display: flex; flex-direction: column; gap: 14px; padding-bottom: 28px; border-bottom: 2px solid var(--accent); }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .lede { color: var(--ink-soft); max-width: 62ch; }
+
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 4px; }
+  .fact { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .fact dt { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+  .fact dd { margin: 0; font-family: var(--font-mono); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  section { margin-top: 56px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .sec-num { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent); }
+  .sec-note { color: var(--ink-soft); max-width: 68ch; margin-bottom: 20px; }
+
+  .figure { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px; overflow-x: auto; }
+  .figure pre.mermaid { margin: 0; min-width: 520px; }
+  figcaption { font-size: 12.5px; color: var(--ink-soft); margin-top: 10px; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  .tablebox { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.best td { background: var(--accent-soft); font-weight: 600; }
+
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .card h3 { color: var(--ink); }
+  .card p { font-size: 13.5px; color: var(--ink-soft); }
+
+  ul.clean { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 7px; }
+  ul.clean li { padding-left: 2px; }
+  code { font-family: var(--font-mono); font-size: 0.92em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .s-done { color: var(--good); border: 1px solid var(--good); }
+  .s-wip { color: var(--warn); border: 1px solid var(--warn); }
+  .s-todo { color: var(--ink-soft); border: 1px solid var(--line); }
+  .s-risk { color: var(--crit); border: 1px solid var(--crit); }
+
+  .milestone { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: start; }
+  .milestone + .milestone { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+  .callout { border-left: 3px solid var(--accent); background: var(--surface); padding: 14px 16px; border-radius: 0 8px 8px 0; display: flex; flex-direction: column; gap: 6px; }
+  .callout strong { font-family: var(--font-display); }
+
+  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 12.5px; }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <span class="eyebrow">Báo cáo tiến độ · 28/10/2026</span>
+    <h1>Hệ thống đặt sân Pickleball</h1>
+    <p class="lede">Ứng dụng đặt sân gồm ba phần chạy độc lập: app Flutter, backend Java Spring Boot, và một AI service Python riêng cho trợ lý đặt sân. Tài liệu này mô tả cấu trúc dữ liệu, hai luồng nghiệp vụ chính, kiến trúc AI service và tình trạng từng hạng mục.</p>
+    <dl class="facts">
+      <div class="fact"><dt>Backend</dt><dd>Spring Boot 3.2 · Java 21</dd></div>
+      <div class="fact"><dt>App</dt><dd>Flutter 3.29</dd></div>
+      <div class="fact"><dt>AI service</dt><dd>FastAPI · LangGraph</dd></div>
+      <div class="fact"><dt>CSDL</dt><dd>SQL Server · 16 bảng</dd></div>
+    </dl>
+  </header>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Sơ đồ thực thể</h2></div>
+    <p class="sec-note">Mười sáu bảng, trong đó bảy bảng tạo thành lõi nghiệp vụ đặt sân. Một sân (<code>san</code>) không giữ giá trực tiếp: giá treo vào từng sân con qua bảng nối <code>sanField</code>, nhờ vậy cùng một loại sân ở hai cơ sở khác nhau có thể có giá khác nhau.</p>
+
+    <figure class="figure">
+      <pre class="mermaid">
+erDiagram
+    users ||--o{ booking : "đặt"
+    users ||--o{ danhGia : "đánh giá"
+    chuSan ||--o{ san : "sở hữu"
+    san ||--o{ sanField : "gồm"
+    field ||--o{ sanField : "loại sân"
+    sanField ||--o{ timeSlot : "bảng giá"
+    san ||--o{ booking : "được đặt"
+    san ||--o{ danhGia : "nhận"
+    booking ||--o{ booking_detail : "khung giờ"
+    booking ||--o| payment_transaction : "thanh toán"
+    booking ||--o| booking_idempotency : "khoá chống trùng"
+
+    users {
+        bigint id PK
+        nvarchar email UK
+        nvarchar matKhau "BCrypt"
+        nvarchar fullName
+        nvarchar phone
+    }
+    chuSan {
+        bigint id PK
+        nvarchar email UK
+        nvarchar matKhau "BCrypt"
+        nvarchar fullName
+        nvarchar phone
+    }
+    san {
+        bigint id PK
+        nvarchar nameSan
+        nvarchar diaChi
+        decimal latitude "mới"
+        decimal longitude "mới"
+        bigint chu_san_id FK
+    }
+    field {
+        bigint fieldId PK
+        nvarchar FieldName "A1..A4, V1..V4"
+    }
+    sanField {
+        bigint sanFieldId PK
+        bigint sanId FK
+        bigint fieldId FK
+    }
+    timeSlot {
+        bigint timeSlotId PK
+        bigint sanFieldId FK
+        nvarchar timeRange "05:00-12:00"
+        numeric price
+    }
+    booking {
+        bigint id PK
+        bigint user_id FK
+        bigint club_id FK
+        date booking_date
+        int total_hour
+        int total_price "server tính"
+        nvarchar payment_method
+    }
+    booking_detail {
+        bigint id PK
+        bigint booking_id FK
+        nvarchar field_id
+        time time_start
+        time time_end
+        int price
+    }
+    danhGia {
+        bigint id PK
+        bigint san_id FK
+        bigint user_id FK
+        int soSao "1..5"
+        nvarchar binhLuan
+    }
+    payment_transaction {
+        bigint id PK
+        nvarchar momo_order_id UK
+        bigint booking_id
+        bigint amount
+        nvarchar status
+    }
+    booking_idempotency {
+        nvarchar idempotency_key PK
+        bigint booking_id
+        bigint user_id
+    }
+      </pre>
+      <figcaption>Dữ liệu hiện có: 24 sân, 120 sân con, 360 dòng giá, 24 đơn đặt, 43 khung giờ chi tiết.</figcaption>
+    </figure>
+
+    <div class="callout" style="margin-top:18px">
+      <strong>Một điểm cần biết khi đọc sơ đồ</strong>
+      <p style="color:var(--ink-soft);font-size:13.5px">Chỉ <strong>4 quan hệ</strong> đang được ràng buộc bằng khoá ngoại thật trong CSDL: <code>booking_detail → booking</code>, <code>timeSlot → sanField</code>, và hai quan hệ của <code>danhGia</code>. Các mũi tên còn lại đúng về nghiệp vụ nhưng chỉ là quy ước, chưa có <code>FOREIGN KEY</code> chặn. Đây là nợ kỹ thuật đã ghi nhận, chưa xử lý.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Sơ đồ hoạt động</h2></div>
+    <p class="sec-note">Luồng đặt sân từ lúc người dùng chọn giờ tới lúc đơn được ghi nhận. Điểm đáng chú ý: giá do server tính lại từ bảng giá, không lấy số tiền client gửi lên — sân chưa cấu hình giá thì đơn bị từ chối thay vì lưu sai giá.</p>
+
+    <figure class="figure">
+      <pre class="mermaid">
+flowchart TD
+    A([Mở danh sách sân]) --> B{Bật Sân gần tôi?}
+    B -- Không --> C[Danh sách thứ tự mặc định]
+    B -- Có --> D[Xin quyền vị trí]
+    D --> E{Lấy được toạ độ?}
+    E -- Không --> F["Hiện nhắc vị trí<br/>Giữ nguyên danh sách"]
+    E -- Có --> G["GET /api/sans kèm lat, lng<br/>Sắp theo khoảng cách"]
+    C --> H[Chọn sân và khung giờ]
+    F --> H
+    G --> H
+    H --> I["POST /api/bookings/quote<br/>Hỏi giá"]
+    I --> J{Sân có bảng giá?}
+    J -- Không --> K["400 PRICE_NOT_CONFIGURED"]
+    J -- Có --> L[Hiện giá để xác nhận]
+    L --> M["POST /api/bookings<br/>kèm Idempotency-Key"]
+    M --> N{Đã có khoá này?}
+    N -- Có --> O[Trả lại đơn cũ]
+    N -- Không --> P["Server tính lại giá<br/>Lưu đơn"]
+    P --> Q{Thanh toán MoMo?}
+    Q -- Không --> R([Chờ chủ sân xác nhận])
+    Q -- Có --> S["create-momo<br/>số tiền lấy từ đơn"]
+    S --> T[Người dùng trả tiền]
+    T --> U["MoMo gọi IPN<br/>Xác thực chữ ký HMAC"]
+    U --> R
+    O --> R
+      </pre>
+      <figcaption>Khoá chống trùng (<code>Idempotency-Key</code>) khiến người dùng bấm hai lần hoặc mất mạng giữa chừng vẫn chỉ ra một đơn.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Sơ đồ tuần tự</h2></div>
+    <p class="sec-note">Luồng trợ lý AI đặt sân. Ràng buộc thiết kế quan trọng nhất: AI service <strong>không bao giờ tự tạo đơn</strong>. Nó chỉ đề xuất; người dùng bấm xác nhận thì app mới gọi backend. Nhờ vậy cả hệ thống chỉ có đúng một đường tạo đơn.</p>
+
+    <figure class="figure">
+      <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant App as App Flutter
+    participant AI as AI service 8000
+    participant Q as Qdrant
+    participant LLM as LLM Qwen
+    participant BE as Backend Java 8080
+    participant DB as SQL Server
+
+    U->>App: "đặt sân Cầu Giấy tối mai 2 tiếng"
+    App->>AI: POST /chat + JWT của người dùng
+    AI->>LLM: Phân luồng câu hỏi
+    LLM-->>AI: intent = booking
+    AI->>Q: Tìm sân theo ngữ nghĩa
+    Q-->>AI: Hồ sơ sân khớp nhất
+    AI->>BE: GET /api/bookings/booked-fields
+    BE-->>AI: Khung giờ đã có người đặt
+    AI->>BE: POST /api/bookings/quote kèm JWT
+    BE->>DB: Đọc bảng giá
+    DB-->>BE: Giá từng khung
+    BE-->>AI: Tổng tiền
+    AI-->>App: proposal gồm sân, giờ, giá
+    App-->>U: Thẻ xác nhận
+    U->>App: Bấm xác nhận
+    App->>BE: POST /api/bookings + Idempotency-Key
+    BE->>BE: Lấy userId từ JWT<br/>Tính lại giá
+    BE->>DB: Lưu đơn
+    DB-->>BE: id đơn
+    BE-->>App: Đơn đã tạo
+    App-->>U: Đặt sân thành công
+      </pre>
+      <figcaption>AI service dùng JWT của chính người dùng và chỉ để hỏi giá — nó không có quyền ghi.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Sơ lược AI service</h2></div>
+    <p class="sec-note">Một tiến trình Python tách riêng khỏi backend Java, lý do: vòng đời phát hành khác nhau và hệ sinh thái RAG nằm ở Python. Hiện ở Phase 2, đã chạy với model thật.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Tầng truy hồi</h3>
+        <p>Qdrant làm vector store. Hồ sơ sân được nạp từ SQL Server qua <code>run_ingest</code>. Embedding dùng <code>multilingual-e5-large</code> (1024 chiều).</p>
+      </div>
+      <div class="card">
+        <h3>Đồ thị tác tử</h3>
+        <p>LangGraph với một nút định tuyến và ba nhánh: <code>faq</code>, <code>advisory</code>, <code>booking</code>. Nút <code>booking</code> trích thông tin, hỏi bù phần thiếu rồi dựng đề xuất.</p>
+      </div>
+      <div class="card">
+        <h3>Nhà cung cấp LLM</h3>
+        <p>Qwen qua OpenRouter, cấu hình theo chuẩn OpenAI-compatible nên đổi sang Gemini chỉ bằng biến môi trường. Có lớp <code>fake</code> để chạy test không tốn token.</p>
+      </div>
+      <div class="card">
+        <h3>Giao diện</h3>
+        <p>Hai endpoint: <code>GET /healthz</code> và <code>POST /chat</code>. Nhận lịch sử hội thoại và header <code>Authorization</code> của người dùng.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px;margin-bottom:10px">Kết quả đo tầng truy hồi</h3>
+    <div class="tablebox">
+      <table>
+        <thead>
+          <tr><th>Model</th><th>Chuẩn hoá dấu</th><th class="num">recall@1</th><th class="num">recall@3</th><th class="num">recall@5</th><th class="num">MRR</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>MiniLM-L12-v2 (384d)</td><td>none</td><td class="num">0.46</td><td class="num">0.76</td><td class="num">0.78</td><td class="num">0.587</td></tr>
+          <tr><td>MiniLM-L12-v2</td><td>augment</td><td class="num">0.54</td><td class="num">0.83</td><td class="num">0.88</td><td class="num">0.665</td></tr>
+          <tr><td>MiniLM-L12-v2</td><td>fold</td><td class="num">0.37</td><td class="num">0.63</td><td class="num">0.78</td><td class="num">0.515</td></tr>
+          <tr><td>e5-large (1024d)</td><td>none</td><td class="num">0.63</td><td class="num">0.76</td><td class="num">0.80</td><td class="num">0.695</td></tr>
+          <tr><td>e5-large</td><td>augment</td><td class="num">0.63</td><td class="num">0.78</td><td class="num">0.90</td><td class="num">0.726</td></tr>
+          <tr class="best"><td>e5-large</td><td>fold</td><td class="num">0.73</td><td class="num">0.88</td><td class="num">1.00</td><td class="num">0.829</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout" style="margin-top:18px">
+      <strong>Kết luận rút ra từ bài đo</strong>
+      <p style="color:var(--ink-soft);font-size:13.5px">Nút thắt là <strong>tiếng Việt không dấu</strong>, không phải kích thước model. Ở lần đo đầu, MiniLM trượt 9 câu thì cả 9 đều là câu gõ không dấu. Đổi sang model lớn gấp 10 lần, recall@5 chỉ nhích 0.78 → 0.80 và vẫn trượt đúng kiểu câu đó. Chỉ khi bỏ dấu khi đánh chỉ mục (<code>fold</code>) thì recall@5 mới lên 1.00. Ngược lại, <code>fold</code> <em>làm tệ đi</em> với MiniLM — model nhỏ dựa vào dấu để phân biệt nghĩa. Chuẩn hoá và model phải chọn cùng nhau, và phải đo trước khi viết tầng LLM.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Tiến độ</h2></div>
+    <p class="sec-note">Trạng thái từng hạng mục tính đến 28/10/2026.</p>
+
+    <div class="milestone">
+      <span class="status s-done">Xong</span>
+      <div>
+        <h3>Nền tảng đặt sân</h3>
+        <p style="color:var(--ink-soft);font-size:13.5px">Đăng nhập JWT, danh sách sân, chọn khung giờ, tạo đơn, lịch sử đặt sân. Mật khẩu đã chuyển sang BCrypt. Chống đặt trùng bằng <code>Idempotency-Key</code>.</p>
+      </div>
+    </div>
+
+    <div class="milestone">
+      <span class="status s-done">Xong</span>
+      <div>
+        <h3>Giá do server quyết</h3>
+        <p style="color:var(--ink-soft);font-size:13.5px">Endpoint <code>/quote</code> là nguồn sự thật duy nhất về giá; <code>createBooking</code> tính lại từ bảng giá thay vì tin số tiền client gửi. Sân thiếu bảng giá bị từ chối 400 thay vì lưu sai.</p>
+      </div>
+    </div>
+
+    <div class="milestone">
+      <span class="status s-done">Xong</span>
+      <div>
+        <h3>Siết quyền trên các endpoint nhạy cảm</h3>
+        <p style="color:var(--ink-soft);font-size:13.5px">Lịch sử đặt sân, tạo đơn, đánh giá và thanh toán đều lấy danh tính từ JWT thay vì từ body hoặc URL. Số tiền MoMo đọc từ đơn đã lưu; đơn không thuộc người gọi trả 403.</p>
+      </div>
+    </div>
+
+    <div class="milestone">
+      <span class="status s-done">Xong</span>
+      <div>
+        <h3>Sân gần tôi</h3>
+        <p style="color:var(--ink-soft);font-size:13.5px">Thêm toạ độ cho 24 sân, tính khoảng cách bằng Haversine trong SQL, API trả thêm <code>khoangCachKm</code> và sắp xếp gần trước. App có chip chọn chế độ, xin quyền đúng lúc người dùng bấm, và không mất danh sách khi từ chối quyền.</p>
+      </div>
+    </div>
+
+    <div class="milestone">
+      <span class="status s-done">Xong</span>
+      <div>
+        <h3>Số sao thật</h3>
+        <p style="color:var(--ink-soft);font-size:13.5px">Điểm trung bình tính từ bảng <code>danhGia</code> thay cho cột cố định. Chỉ người từng đặt sân mới đánh giá được, mỗi người một đánh giá cho mỗi sân, có ràng buộc duy nhất ở CSDL.</p>
+      </div>
+    </div>
+
+    <div class="milestone">
+      <span class="status s-wip">Đang làm</span>
+      <div>
+        <h3>Trợ lý AI</h3>
+        <p style="color:var(--ink-soft);font-size:13.5px">Tầng truy hồi đã đo xong và đạt recall@5 = 1.00. Đồ thị tác tử bốn nút đã chạy với Qwen thật. Còn lại: kiểm thử hội thoại nhiều lượt, và nạp lại chỉ mục sau khi thêm 20 sân mới.</p>
+      </div>
+    </div>
+
+    <div class="milestone">
+      <span class="status s-todo">Chưa làm</span>
+      <div>
+        <h3>Nợ kỹ thuật đã ghi nhận</h3>
+        <p style="color:var(--ink-soft);font-size:13.5px">Bổ sung khoá ngoại cho các quan hệ còn theo quy ước. Bỏ cột <code>rating</code> cũ sau khi app mới ổn định. Trả 405/415 thay vì 500 cho sai method và sai content-type.</p>
+      </div>
+    </div>
+
+    <div class="milestone">
+      <span class="status s-risk">Rủi ro</span>
+      <div>
+        <h3>Hai điểm cần xử lý trước khi chạy thật</h3>
+        <p style="color:var(--ink-soft);font-size:13.5px">Endpoint <code>/api/fcm/**</code> vẫn mở, nghĩa là có thể ghi đè FCM token của chủ sân khác. Và cấu hình đang nằm trong <code>application.properties</code> được git theo dõi — cần chuyển secret sang biến môi trường trước khi công khai mã nguồn.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Số liệu lấy trực tiếp từ CSDL <code>appDatSan</code> và mã nguồn tại thời điểm lập báo cáo.
+  </footer>
+
+</div>
+<style>
+  /* Chi ap dung cho ban tai ve: canh in ra PDF bang Ctrl+P */
+  @media print {
+    body { background: #fff; color: #000; }
+    .figure, .tablebox, .callout, .toc, .actors { break-inside: avoid; page-break-inside: avoid; }
+    section { break-inside: avoid-page; }
+    nav.docnav { display: none; }
+  }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>
+  // Trinh duyet thuong khong co san mermaid nhu trinh xem artifact, phai tu nap.
+  // Chon theme theo cai dat sang/toi cua he dieu hanh.
+  (function () {
+    var toi = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: toi ? 'dark' : 'default',
+      securityLevel: 'loose',
+      flowchart: { useMaxWidth: false, htmlLabels: true },
+      er: { useMaxWidth: false },
+      sequence: { useMaxWidth: false }
+    });
+  })();
+</script>
+</body>
+</html>
